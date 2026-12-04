@@ -9,6 +9,9 @@ file in `themes/` that colors terminals, sidebar, bars, panels, and accents.
 | [Catppuccin Macchiato](#catppuccin-macchiato) | `themes/catppuccin-macchiato.json` | Dark |
 | [Catppuccin Mocha](#catppuccin-mocha) | `themes/catppuccin-mocha.json` | Dark |
 
+To make your own theme, use the [theme maker](https://s3rgiosan.github.io/herdr-app-themes/)
+in your browser. See [Theme maker](#theme-maker).
+
 ## Install
 
 Requires the Herdr desktop app (tested on 0.1.16). Download a theme, then set it
@@ -56,6 +59,9 @@ new theme shows up there after it is merged. To run it locally, use
 Save the exported JSON in the themes folder described under Install, or run
 `maker/apply.sh theme.json [screenshot.png]` to install it, switch to it and save
 a screenshot of the real window.
+
+The theme maker was built by Karine ([@kdo](https://github.com/kdo)) in
+[#2](https://github.com/s3rgiosan/herdr-app-themes/pull/2).
 
 ## Catppuccin Latte
 
