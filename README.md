@@ -80,9 +80,10 @@ color is set explicitly, including `ring` and the status colors.
 `chrome` and `canvas` are both Crust (Mocha uses Mantle and Crust), so the sidebar
 and tab strip stand out from the pane. `muted` and `dim` use the darker Subtext 1
 and Overlay 2 steps (Mocha uses Subtext 0 and Overlay 1) for contrast on a light
-background. `blocked` and `done` are Peach and Green mixed with Text, and `idle`
-and `unknown` use Subtext 1 and Subtext 0, so the status dots reach 3:1 on
-`chrome`.
+background. `working`, `blocked` and `done` are Blue, Peach and Green mixed with Text (20%,
+60% and 60%), `idle` is Subtext 1 and `unknown` mixes Subtext 0 and Subtext 1, so
+the status dots reach 3:1 on `chrome` and on a selected row. Reaching 4.5:1 for
+`blocked` text on its tinted badge would turn it grey, so there it is about 3.6:1.
 
 ## Catppuccin Macchiato
 
