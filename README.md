@@ -5,6 +5,8 @@ file in `themes/` that colors terminals, sidebar, bars, panels, and accents.
 
 | Theme | File | Mode |
 |---|---|---|
+| [Catppuccin Latte](#catppuccin-latte) | `themes/catppuccin-latte.json` | Light |
+| [Catppuccin Macchiato](#catppuccin-macchiato) | `themes/catppuccin-macchiato.json` | Dark |
 | [Catppuccin Mocha](#catppuccin-mocha) | `themes/catppuccin-mocha.json` | Dark |
 
 ## Install
@@ -18,6 +20,9 @@ curl -fsSL -o ~/.config/herdr-app/themes/catppuccin-mocha.json \
 herdr-app do app.theme '{"name":"catppuccin-mocha"}'
 ```
 
+For another theme, replace `catppuccin-mocha` with its file name in both commands,
+for example `catppuccin-latte`.
+
 Herdr reads themes from `~/.config/herdr-app/themes/`, or from `themes/` under
 `HERDR_APP_HOME` when that is set. Themes also show in Settings → Look.
 
@@ -29,10 +34,95 @@ Delete the theme file, then pick another theme in Settings → Look:
 rm ~/.config/herdr-app/themes/catppuccin-mocha.json
 ```
 
+For another theme, replace `catppuccin-mocha` with its file name.
+
 ## Scope
 
 These themes are for the Herdr desktop app only. The herdr terminal UI has its
 own built-in themes, set with `theme.name` in its `config.toml`.
+
+## Catppuccin Latte
+
+Applies the **Catppuccin Latte** palette. Catppuccin is made by the
+[Catppuccin](https://github.com/catppuccin/catppuccin) community. This theme
+adapts its Latte palette for the Herdr app and is not affiliated with Catppuccin
+or Herdr.
+
+### Appearance
+
+Latte is a light theme, so Herdr sets it as the light-mode theme of the current
+layout and keeps your dark-mode theme. Each layout keeps its own light and dark
+theme. It shows when Settings → Look → Appearance is Light, or System with macOS
+in light mode.
+
+### Colors
+
+Terminal colors and selection match `catppuccin-latte.conf` from the official
+[Catppuccin Ghostty port](https://github.com/catppuccin/ghostty). Every Herdr
+color is set explicitly, including `ring` and the status colors.
+
+| Herdr color | Catppuccin | Hex |
+|---|---|---|
+| `background` | Base | `#eff1f5` |
+| `foreground` | Text | `#4c4f69` |
+| `cursor` | Rosewater | `#dc8a78` |
+| `selection` | Blend (catppuccin/ghostty) | `#d8dae1` |
+| `accent` | Mauve | `#8839ef` |
+| `ring` | Mauve | `#8839ef` |
+| `chrome` | Crust | `#dce0e8` |
+| `canvas` | Crust | `#dce0e8` |
+| `surface` | Surface 0 | `#ccd0da` |
+| `selected` | Surface 1 | `#bcc0cc` |
+| `border` | Surface 1 | `#bcc0cc` |
+| `muted` | Subtext 1 | `#5c5f77` |
+| `dim` | Overlay 2 | `#7c7f93` |
+
+`chrome` and `canvas` are both Crust (Mocha uses Mantle and Crust), so the sidebar
+and tab strip stand out from the pane. `muted` and `dim` use the darker Subtext 1
+and Overlay 2 steps (Mocha uses Subtext 0 and Overlay 1) for contrast on a light
+background. `working`, `blocked` and `done` are Blue, Peach and Green mixed with Text (20%,
+60% and 60%), `idle` is Subtext 1 and `unknown` mixes Subtext 0 and Subtext 1, so
+the status dots reach 3:1 on `chrome` and on a selected row. Reaching 4.5:1 for
+`blocked` text on its tinted badge would turn it grey, so there it is about 3.6:1.
+
+## Catppuccin Macchiato
+
+Applies the **Catppuccin Macchiato** palette. Catppuccin is made by the
+[Catppuccin](https://github.com/catppuccin/catppuccin) community. This theme
+adapts its Macchiato palette for the Herdr app and is not affiliated with Catppuccin
+or Herdr.
+
+### Appearance
+
+Macchiato is a dark theme, so Herdr sets it as the dark-mode theme of the current
+layout and keeps your light-mode theme. Each layout keeps its own light and dark
+theme. It shows when Settings → Look → Appearance is Dark, or System with macOS
+in dark mode.
+
+### Colors
+
+Terminal colors and selection match `catppuccin-macchiato.conf` from the official
+[Catppuccin Ghostty port](https://github.com/catppuccin/ghostty). Every Herdr
+color is set explicitly, including `ring` and the status colors.
+
+| Herdr color | Catppuccin | Hex |
+|---|---|---|
+| `background` | Base | `#24273a` |
+| `foreground` | Text | `#cad3f5` |
+| `cursor` | Rosewater | `#f4dbd6` |
+| `selection` | Blend (catppuccin/ghostty) | `#3a3e53` |
+| `accent` | Mauve | `#c6a0f6` |
+| `ring` | Mauve | `#c6a0f6` |
+| `chrome` | Crust | `#181926` |
+| `canvas` | Crust | `#181926` |
+| `surface` | Surface 0 | `#363a4f` |
+| `selected` | Surface 1 | `#494d64` |
+| `border` | Surface 1 | `#494d64` |
+| `muted` | Subtext 0 | `#a5adcb` |
+| `dim` | Overlay 1 | `#8087a2` |
+
+`chrome` and `canvas` are both Crust (Mocha uses Mantle and Crust), so the sidebar
+and tab strip stand out from the pane.
 
 ## Catppuccin Mocha
 
