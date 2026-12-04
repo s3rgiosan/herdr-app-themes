@@ -41,6 +41,22 @@ For another theme, replace `catppuccin-mocha` with its file name.
 These themes are for the Herdr desktop app only. The herdr terminal UI has its
 own built-in themes, set with `theme.name` in its `config.toml`.
 
+## Theme maker
+
+A browser tool to make a new theme: a mock Herdr window with a color picker for
+every key, live contrast checks, and JSON export. It starts from any theme in
+`themes/`, a Herdr theme file, or a Ghostty theme, and has a pick-from-screen
+eyedropper in Chromium browsers.
+
+The page is published to <https://s3rgiosan.github.io/herdr-app-themes/> by a
+GitHub Actions workflow, with every file in `themes/` as a starting point, so a
+new theme shows up there after it is merged. To run it locally, use
+`python3 maker/build.py` and open `_site/index.html`.
+
+Save the exported JSON in the themes folder described under Install, or run
+`maker/apply.sh theme.json [screenshot.png]` to install it, switch to it and save
+a screenshot of the real window.
+
 ## Catppuccin Latte
 
 Applies the **Catppuccin Latte** palette. Catppuccin is made by the
