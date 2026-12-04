@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Theme maker (source in `maker/`, published to GitHub Pages by a workflow): a browser tool to build and preview themes, with Ghostty and Herdr JSON import.
+- Theme maker (source in `maker/`, published to GitHub Pages by a workflow): a browser tool to build and preview themes, with Ghostty and Herdr JSON import. Props to [@kdo](https://github.com/kdo) for this feature ([#2](https://github.com/s3rgiosan/herdr-app-themes/pull/2)).
 
 ## [1.1.0] - 2026-12-04
 
