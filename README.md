@@ -1,33 +1,54 @@
-# herdr-app-theme-catppuccin-mocha
+# herdr-app-themes
 
-A [Herdr](https://herdr.dev) desktop app theme that applies the **Catppuccin Mocha**
-palette to terminals, sidebar, bars, panels, and accents.
+Themes for the [Herdr](https://herdr.dev) desktop app. Each theme is one JSON
+file in `themes/` that colors terminals, sidebar, bars, panels, and accents.
 
-Catppuccin is made by the [Catppuccin](https://github.com/catppuccin/catppuccin)
-community. This theme adapts its Mocha palette for the Herdr app and is not
-affiliated with Catppuccin or Herdr.
+| Theme | File | Mode |
+|---|---|---|
+| [Catppuccin Mocha](#catppuccin-mocha) | `themes/catppuccin-mocha.json` | Dark |
 
 ## Install
 
-Requires the Herdr desktop app (tested on 0.1.16).
+Requires the Herdr desktop app (tested on 0.1.16). Download a theme, then set it
+by name:
 
 ```sh
 curl -fsSL -o ~/.config/herdr-app/themes/catppuccin-mocha.json \
-  https://raw.githubusercontent.com/s3rgiosan/herdr-app-theme-catppuccin-mocha/main/themes/catppuccin-mocha.json
+  https://raw.githubusercontent.com/s3rgiosan/herdr-app-themes/main/themes/catppuccin-mocha.json
 herdr-app do app.theme '{"name":"catppuccin-mocha"}'
 ```
 
 Herdr reads themes from `~/.config/herdr-app/themes/`, or from `themes/` under
-`HERDR_APP_HOME` when that is set. The theme also shows in Settings → Look.
+`HERDR_APP_HOME` when that is set. Themes also show in Settings → Look.
 
-## Appearance
+## Uninstall
+
+Delete the theme file, then pick another theme in Settings → Look:
+
+```sh
+rm ~/.config/herdr-app/themes/catppuccin-mocha.json
+```
+
+## Scope
+
+These themes are for the Herdr desktop app only. The herdr terminal UI has its
+own built-in themes, set with `theme.name` in its `config.toml`.
+
+## Catppuccin Mocha
+
+Applies the **Catppuccin Mocha** palette. Catppuccin is made by the
+[Catppuccin](https://github.com/catppuccin/catppuccin) community. This theme
+adapts its Mocha palette for the Herdr app and is not affiliated with Catppuccin
+or Herdr.
+
+### Appearance
 
 Mocha is a dark theme, so Herdr sets it as the dark-mode theme of the current
 layout and keeps your light-mode theme. Each layout keeps its own light and dark
 theme. It shows when Settings → Look → Appearance is Dark, or System with macOS
 in dark mode.
 
-## Colors
+### Colors
 
 Terminal colors match Ghostty's bundled `Catppuccin Mocha` theme. Selection uses
 Surface 2 so selected text stays readable.
@@ -49,18 +70,7 @@ Surface 2 so selected text stays readable.
 
 Herdr derives the other panel colors from these.
 
-## Uninstall
-
-```sh
-rm ~/.config/herdr-app/themes/catppuccin-mocha.json
-```
-
-Then pick another dark theme in Settings → Look.
-
-## Scope
-
-The theme is for the Herdr desktop app only. The herdr terminal UI has built-in
-Catppuccin themes, set with `theme.name` in its `config.toml`.
+The herdr terminal UI has built-in Catppuccin themes of its own.
 
 ## License
 
