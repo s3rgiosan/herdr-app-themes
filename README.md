@@ -20,6 +20,9 @@ curl -fsSL -o ~/.config/herdr-app/themes/catppuccin-mocha.json \
 herdr-app do app.theme '{"name":"catppuccin-mocha"}'
 ```
 
+For another theme, replace `catppuccin-mocha` with its file name in both commands,
+for example `catppuccin-latte`.
+
 Herdr reads themes from `~/.config/herdr-app/themes/`, or from `themes/` under
 `HERDR_APP_HOME` when that is set. Themes also show in Settings → Look.
 
@@ -30,6 +33,8 @@ Delete the theme file, then pick another theme in Settings → Look:
 ```sh
 rm ~/.config/herdr-app/themes/catppuccin-mocha.json
 ```
+
+For another theme, replace `catppuccin-mocha` with its file name.
 
 ## Scope
 
@@ -52,17 +57,18 @@ in light mode.
 
 ### Colors
 
-Terminal colors and selection match Ghostty's bundled `Catppuccin Latte` theme.
-Every Herdr color is set explicitly, including status colors (working, blocked,
-done).
+Terminal colors and selection match `catppuccin-latte.conf` from the official
+[Catppuccin Ghostty port](https://github.com/catppuccin/ghostty). Every Herdr
+color is set explicitly, including `ring` and the status colors.
 
 | Herdr color | Catppuccin | Hex |
 |---|---|---|
 | `background` | Base | `#eff1f5` |
 | `foreground` | Text | `#4c4f69` |
 | `cursor` | Rosewater | `#dc8a78` |
-| `selection` | Ghostty selection | `#d8dae1` |
+| `selection` | Blend (catppuccin/ghostty) | `#d8dae1` |
 | `accent` | Mauve | `#8839ef` |
+| `ring` | Mauve | `#8839ef` |
 | `chrome` | Crust | `#dce0e8` |
 | `canvas` | Crust | `#dce0e8` |
 | `surface` | Surface 0 | `#ccd0da` |
@@ -70,6 +76,13 @@ done).
 | `border` | Surface 1 | `#bcc0cc` |
 | `muted` | Subtext 1 | `#5c5f77` |
 | `dim` | Overlay 2 | `#7c7f93` |
+
+`chrome` and `canvas` are both Crust (Mocha uses Mantle and Crust), so the sidebar
+and tab strip stand out from the pane. `muted` and `dim` use the darker Subtext 1
+and Overlay 2 steps (Mocha uses Subtext 0 and Overlay 1) for contrast on a light
+background. `blocked` and `done` are Peach and Green mixed with Text, and `idle`
+and `unknown` use Subtext 1 and Subtext 0, so the status dots reach 3:1 on
+`chrome`.
 
 ## Catppuccin Macchiato
 
@@ -87,17 +100,18 @@ in dark mode.
 
 ### Colors
 
-Terminal colors and selection match Ghostty's bundled `Catppuccin Macchiato` theme.
-Every Herdr color is set explicitly, including status colors (working, blocked,
-done).
+Terminal colors and selection match `catppuccin-macchiato.conf` from the official
+[Catppuccin Ghostty port](https://github.com/catppuccin/ghostty). Every Herdr
+color is set explicitly, including `ring` and the status colors.
 
 | Herdr color | Catppuccin | Hex |
 |---|---|---|
 | `background` | Base | `#24273a` |
 | `foreground` | Text | `#cad3f5` |
 | `cursor` | Rosewater | `#f4dbd6` |
-| `selection` | Ghostty selection | `#3a3e53` |
+| `selection` | Blend (catppuccin/ghostty) | `#3a3e53` |
 | `accent` | Mauve | `#c6a0f6` |
+| `ring` | Mauve | `#c6a0f6` |
 | `chrome` | Crust | `#181926` |
 | `canvas` | Crust | `#181926` |
 | `surface` | Surface 0 | `#363a4f` |
@@ -105,6 +119,9 @@ done).
 | `border` | Surface 1 | `#494d64` |
 | `muted` | Subtext 0 | `#a5adcb` |
 | `dim` | Overlay 1 | `#8087a2` |
+
+`chrome` and `canvas` are both Crust (Mocha uses Mantle and Crust), so the sidebar
+and tab strip stand out from the pane.
 
 ## Catppuccin Mocha
 

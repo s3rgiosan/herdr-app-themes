@@ -35,14 +35,15 @@
     "muted": "#5c5f77",
     "dim": "#7c7f93",
     "accent": "#8839ef",
+    "ring": "#8839ef",
     "accent_foreground": "#eff1f5",
     "solid": "#4c4f69",
     "solid_foreground": "#eff1f5",
     "selection": "#d8dae1",
     "working": "#1e66f5",
-    "blocked": "#fe640b",
-    "done": "#40a02b",
-    "idle": "#8c8fa1",
-    "unknown": "#9ca0b0"
+    "blocked": "#c95e27",
+    "done": "#438c3a",
+    "idle": "#5c5f77",
+    "unknown": "#6c6f85"
   }
 }
