@@ -76,7 +76,7 @@ small{color:#888}
 .tabs-r{margin-left:auto;display:flex;gap:16px;color:var(--muted);padding:0 8px 8px}
 .ph{font:13px system-ui,sans-serif;margin-bottom:10px;white-space:normal}.ph span{color:var(--dim)}
 .tab.on{background:var(--background);color:var(--foreground)}
-#pane{border:1px solid var(--accent);white-space:pre-wrap;background:var(--background);flex:1;padding:12px 16px;font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--foreground);position:relative;margin:0 8px 8px;border-radius:0 8px 8px 8px;cursor:pointer}
+#pane{border:1px solid var(--accent);white-space:pre-wrap;background:var(--background);flex:1;padding:12px 16px;font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--tfg);position:relative;margin:0 8px 8px;border-radius:0 8px 8px 8px;cursor:pointer}
 .search{background:var(--raised);color:var(--dim);padding:6px 10px;border-radius:7px;margin-bottom:8px}
 .lbl{color:var(--dim);font-size:11px;padding:8px 8px 2px;display:flex;justify-content:space-between}.lbl.hd{font-size:12px}.lbl.grp.x{}
 .item{padding:5px 8px;border-radius:6px;display:flex;justify-content:space-between;color:var(--muted)}
@@ -112,7 +112,7 @@ small{color:#888}
   </div>
   <div id="main">
    <div id="tabs" data-k="chrome"><div class="tab on" data-k="background">claude</div><div class="tab">zsh</div><div class="tab">+</div><div class="tabs-r" data-k="muted"><span>Files</span><span>Changes</span><span>Tasks</span></div></div>
-   <div id="pane" data-k="background"><div class="ph"><b data-k="foreground">Claude Code</b> <span data-k="dim">~/dev/my-project · feat/login</span></div>
+   <div id="pane" data-k="background"><div class="ph"><b data-k="ui_foreground">Claude Code</b> <span data-k="dim">~/dev/my-project · feat/login</span></div>
 <span data-k="ansi8">~/dev/my-project</span> <span data-k="ansi2">feat/login</span> <span data-k="ansi5">❯</span> git status
 <span data-k="ansi2">modified:</span>   README.md
 <span data-k="ansi1">deleted:</span>    old.json
@@ -124,20 +124,20 @@ small{color:#888}
    <div class="scrim"></div>
    <div class="dlg" data-k="popover">
     <div class="nav">
-     <div class="ttl" data-k="foreground">Settings</div>
+     <div class="ttl" data-k="ui_foreground">Settings</div>
      <div class="ni sel" data-k="raised"><i data-k="dim">◔</i>Look</div>
      <div class="ni" data-k="muted"><i data-k="dim">▭</i>Keyboard</div>
      <div class="ni" data-k="muted"><i data-k="dim">♫</i>Alerts</div>
     </div>
     <div class="cnt">
-     <div class="sec" data-k="foreground">Size and fonts</div>
+     <div class="sec" data-k="ui_foreground">Size and fonts</div>
      <div class="note" data-k="muted">Each layout keeps its own light and dark theme.</div>
      <div class="crd" data-k="surface">
-      <div class="rw"><div><div class="lb" data-k="foreground">Zoom</div><div class="ds" data-k="muted">Everything: terminals, panels, text.</div></div>
-       <div class="ctl"><span class="step" data-k="raised"><u data-k="muted">−</u><b data-k="foreground">100%</b><u data-k="muted">+</u></span><span class="btn" data-k="raised">Reset</span></div></div>
-      <div class="rw" data-k="border"><div class="lb" data-k="foreground">Terminal font</div><div class="ctl"><span class="fld" data-k="raised">JetBrains Mono</span></div></div>
-      <div class="rw" data-k="border"><div class="lb" data-k="foreground">Light</div>
-       <div class="ctl"><span class="tile"><i></i><em data-k="muted">Paper</em></span><span class="tile on"><i></i><em data-k="foreground">Rose Pine</em></span></div></div>
+      <div class="rw"><div><div class="lb" data-k="ui_foreground">Zoom</div><div class="ds" data-k="muted">Everything: terminals, panels, text.</div></div>
+       <div class="ctl"><span class="step" data-k="raised"><u data-k="muted">−</u><b data-k="ui_foreground">100%</b><u data-k="muted">+</u></span><span class="btn" data-k="raised">Reset</span></div></div>
+      <div class="rw" data-k="border"><div class="lb" data-k="ui_foreground">Terminal font</div><div class="ctl"><span class="fld" data-k="raised">JetBrains Mono</span></div></div>
+      <div class="rw" data-k="border"><div class="lb" data-k="ui_foreground">Light</div>
+       <div class="ctl"><span class="tile"><i></i><em data-k="muted">Paper</em></span><span class="tile on"><i></i><em data-k="ui_foreground">Rose Pine</em></span></div></div>
      </div>
     </div>
    </div>
@@ -163,6 +163,7 @@ small{color:#888}
 const PRESETS=/*PRESETS*/{};
 const GROUPS={
  "Terminal":["background","foreground","cursor","selection"],
+ "App copies":["ui_foreground","ui_background","ui_cursor","ui_selection"],
  "Surfaces":["canvas","chrome","surface","popover","raised","hover","selected","border","input"],
  "Text":["muted","dim"],
  "Accent":["accent","accent_foreground","ring","solid","solid_foreground"],
@@ -171,7 +172,8 @@ const TOP=["background","foreground","cursor","selection"];
 const COLOR_KEYS=Object.values(GROUPS).flat();
 const ANSI=[...Array(16)].map((_,i)=>"ansi"+i);
 // keys a theme leaves out are filled for the preview only; they stay out of the export until you edit them
-const FALLBACK={canvas:"chrome",surface:"chrome",popover:"background",raised:"selected",hover:"selected",input:"selected",accent_foreground:"background",ring:"accent",solid:"foreground",solid_foreground:"background",working:"accent",blocked:"ansi3",done:"ansi2",idle:"dim",unknown:"dim"};
+const FALLBACK={ui_foreground:"foreground",ui_background:"background",ui_cursor:"cursor",ui_selection:"selection",canvas:"chrome",surface:"chrome",popover:"background",raised:"selected",hover:"selected",input:"selected",accent_foreground:"background",ring:"accent",solid:"foreground",solid_foreground:"background",working:"accent",blocked:"ansi3",done:"ansi2",idle:"dim",unknown:"dim"};
+const label=k=>k.startsWith("ui_")?"colors."+k.slice(3):k;
 let T={},defaulted=new Set();
 const $=s=>document.querySelector(s);
 // colors: every value that reaches the page goes through normHex
@@ -184,8 +186,9 @@ function derive(bg,fg){const dark=lum(bg)<.5,sh=t=>mixc(bg,"#000000",t),up=t=>mi
 const isObj=o=>o&&typeof o==="object"&&!Array.isArray(o);
 function flat(j,bad){const t={};const put=(k,v)=>{const h=normHex(v);if(h)t[k]=h;else bad.push(k)};
  const c=isObj(j.colors)?j.colors:{};
- COLOR_KEYS.forEach(k=>{if(k in c)put(k,c[k])});
- TOP.forEach(k=>{if(k in j)put(k,j[k])}); // top-level foreground/selection win over colors.*
+ // top-level background/foreground/cursor/selection are the terminal colors; colors.* are separate app colors
+ COLOR_KEYS.forEach(k=>{if(TOP.includes(k))return;const jk=k.startsWith("ui_")?k.slice(3):k;if(jk in c)put(k,c[jk])});
+ TOP.forEach(k=>{if(k in j)put(k,j[k])});
  if(Array.isArray(j.ansi))j.ansi.slice(0,16).forEach((v,i)=>put("ansi"+i,v));
  return t}
 function setTheme(j){if(!isObj(j))throw Error("expected a JSON object");
@@ -207,26 +210,28 @@ function build(){const g=$("#groups");g.textContent="";
  g.append(a)}
 function row(k){const r=document.createElement("div");r.className="row";r.dataset.row=k;
  const b=document.createElement("button");b.className="sw";b.dataset.k=k;b.onclick=()=>openPk(k,b);
- const l=document.createElement("label");l.textContent=k;
+ const l=document.createElement("label");l.textContent=label(k);
  if(defaulted.has(k)){const d=document.createElement("span");d.className="d";d.title="not in the loaded theme; the preview uses a guess and the export leaves it out";d.textContent="default";l.append(d)}
- const i=document.createElement("input");i.type="text";i.dataset.t=k;i.maxLength=7;i.setAttribute("aria-label",k+" hex");
+ const i=document.createElement("input");i.type="text";i.dataset.t=k;i.maxLength=7;i.setAttribute("aria-label",label(k)+" hex");
  i.onchange=e=>{const v=normHex(e.target.value);if(v){T[k]=v;defaulted.delete(k);l.querySelector(".d")?.remove()}render()};
  r.append(b,l,i);return r}
-const CHECKS=[["foreground","background",4.5],["muted","background",4.5],["dim","background",3],["muted","surface",4.5],["foreground","selected",4.5],["foreground","selection",4.5],["accent_foreground","accent",4.5],["solid_foreground","solid",4.5],["foreground","popover",4.5],["chrome","background",0]];
+const CHECKS=[["foreground","background",4.5],["muted","background",4.5],["dim","background",3],["muted","surface",4.5],["ui_foreground","selected",4.5],["foreground","selection",4.5],["accent_foreground","accent",4.5],["solid_foreground","solid",4.5],["ui_foreground","popover",4.5],["chrome","background",0]];
 function render(){
- $("#legi").innerHTML=["background","surface","chrome","selected"].map(b=>`<div class="cell" data-bg="${b}" style="background:${T[b]}"><h4 style="color:${T.foreground}">${b}</h4>`+
-  ["foreground","muted","dim"].map(f=>{const r=cr(T[f],T[b]);const min=f==="dim"?3:4.5;const c=r>=min?"#3a3":r>=3?"#a80":"#c33";
-   return `<div class="ln" data-f="${f}" style="color:${T[f]}"><span>${f} text</span><em style="color:${T[f]}">${r.toFixed(1)} <b style="color:${c}">●</b></em></div>`}).join("")+`</div>`).join("");
+ $("#legi").innerHTML=["background","surface","chrome","selected"].map(b=>`<div class="cell" data-bg="${b}" style="background:${T[b]}"><h4 style="color:${T.ui_foreground}">${b}</h4>`+
+  ["ui_foreground","muted","dim"].map(f=>{const r=cr(T[f],T[b]);const min=f==="dim"?3:4.5;const c=r>=min?"#3a3":r>=3?"#a80":"#c33";
+   return `<div class="ln" data-f="${f}" style="color:${T[f]}"><span>${label(f).replace("colors.","")} text</span><em style="color:${T[f]}">${r.toFixed(1)} <b style="color:${c}">●</b></em></div>`}).join("")+`</div>`).join("");
  const w=$("#win");for(const k of [...COLOR_KEYS,...ANSI])w.style.setProperty("--"+k,T[k]);
+ w.style.setProperty("--foreground",T.ui_foreground);w.style.setProperty("--tfg",T.foreground);
  w.querySelectorAll("[data-k^=ansi]").forEach(e=>e.style.color=T[e.dataset.k]);
  document.querySelectorAll("#panel .sw").forEach(e=>{const k=e.dataset.k;e.style.background=T[k];e.setAttribute("aria-label",k.replace(/^ansi(\d+)$/,"ansi $1")+" "+T[k])});
  document.querySelectorAll("[data-t]").forEach(e=>e.value=T[e.dataset.t]);
  $("#chk").innerHTML=CHECKS.map(([a,b,min])=>{const r=cr(T[a],T[b]);const c=min===0?"info":r>=min?"ok":r>=3?"warn":"bad";
-  return `<span>${a} on ${b}${min?` <small>(≥${min})</small>`:" <small>(separation)</small>"}</span><b class="${c}">${r.toFixed(1)}</b>`}).join("");
+  return `<span>${label(a)} on ${b}${min?` <small>(≥${min})</small>`:" <small>(separation)</small>"}</span><b class="${c}">${r.toFixed(1)}</b>`}).join("");
  $("#out").value=JSON.stringify(toJSON(),null,2)}
 // export: colors still marked "default" are left out so Herdr derives them itself
-function toJSON(){const o={background:T.background,foreground:T.foreground,selection:T.selection,cursor:T.cursor,ansi:ANSI.map(k=>T[k]),colors:{}};
- for(const k of COLOR_KEYS){if(k==="background"||k==="cursor")continue;if(defaulted.has(k)&&k!=="foreground"&&k!=="selection")continue;o.colors[k]=T[k]}return o}
+function toJSON(){const keep=k=>!defaulted.has(k);const o={background:T.background,foreground:T.foreground};
+ if(keep("selection"))o.selection=T.selection;if(keep("cursor"))o.cursor=T.cursor;o.ansi=ANSI.map(k=>T[k]);o.colors={};
+ for(const k of COLOR_KEYS){if(TOP.includes(k)||!keep(k))continue;o.colors[k.startsWith("ui_")?k.slice(3):k]=T[k]}return o}
 const syncOpts=()=>{$("#win").classList.toggle("nodlg",!$("#odlg").checked);$("#win").classList.toggle("dim",$("#odim").checked)};
 $("#odlg").onchange=$("#odim").onchange=syncOpts;syncOpts();
 // preview click → control
