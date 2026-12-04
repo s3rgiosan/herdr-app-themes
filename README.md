@@ -5,6 +5,8 @@ file in `themes/` that colors terminals, sidebar, bars, panels, and accents.
 
 | Theme | File | Mode |
 |---|---|---|
+| [Catppuccin Latte](#catppuccin-latte) | `themes/catppuccin-latte.json` | Light |
+| [Catppuccin Macchiato](#catppuccin-macchiato) | `themes/catppuccin-macchiato.json` | Dark |
 | [Catppuccin Mocha](#catppuccin-mocha) | `themes/catppuccin-mocha.json` | Dark |
 
 ## Install
@@ -33,6 +35,76 @@ rm ~/.config/herdr-app/themes/catppuccin-mocha.json
 
 These themes are for the Herdr desktop app only. The herdr terminal UI has its
 own built-in themes, set with `theme.name` in its `config.toml`.
+
+## Catppuccin Latte
+
+Applies the **Catppuccin Latte** palette. Catppuccin is made by the
+[Catppuccin](https://github.com/catppuccin/catppuccin) community. This theme
+adapts its Latte palette for the Herdr app and is not affiliated with Catppuccin
+or Herdr.
+
+### Appearance
+
+Latte is a light theme, so Herdr sets it as the light-mode theme of the current
+layout and keeps your dark-mode theme. Each layout keeps its own light and dark
+theme. It shows when Settings → Look → Appearance is Light, or System with macOS
+in light mode.
+
+### Colors
+
+Terminal colors and selection match Ghostty's bundled `Catppuccin Latte` theme.
+Every Herdr color is set explicitly, including status colors (working, blocked,
+done).
+
+| Herdr color | Catppuccin | Hex |
+|---|---|---|
+| `background` | Base | `#eff1f5` |
+| `foreground` | Text | `#4c4f69` |
+| `cursor` | Rosewater | `#dc8a78` |
+| `selection` | Ghostty selection | `#d8dae1` |
+| `accent` | Mauve | `#8839ef` |
+| `chrome` | Crust | `#dce0e8` |
+| `canvas` | Crust | `#dce0e8` |
+| `surface` | Surface 0 | `#ccd0da` |
+| `selected` | Surface 1 | `#bcc0cc` |
+| `border` | Surface 1 | `#bcc0cc` |
+| `muted` | Subtext 1 | `#5c5f77` |
+| `dim` | Overlay 2 | `#7c7f93` |
+
+## Catppuccin Macchiato
+
+Applies the **Catppuccin Macchiato** palette. Catppuccin is made by the
+[Catppuccin](https://github.com/catppuccin/catppuccin) community. This theme
+adapts its Macchiato palette for the Herdr app and is not affiliated with Catppuccin
+or Herdr.
+
+### Appearance
+
+Macchiato is a dark theme, so Herdr sets it as the dark-mode theme of the current
+layout and keeps your light-mode theme. Each layout keeps its own light and dark
+theme. It shows when Settings → Look → Appearance is Dark, or System with macOS
+in dark mode.
+
+### Colors
+
+Terminal colors and selection match Ghostty's bundled `Catppuccin Macchiato` theme.
+Every Herdr color is set explicitly, including status colors (working, blocked,
+done).
+
+| Herdr color | Catppuccin | Hex |
+|---|---|---|
+| `background` | Base | `#24273a` |
+| `foreground` | Text | `#cad3f5` |
+| `cursor` | Rosewater | `#f4dbd6` |
+| `selection` | Ghostty selection | `#3a3e53` |
+| `accent` | Mauve | `#c6a0f6` |
+| `chrome` | Crust | `#181926` |
+| `canvas` | Crust | `#181926` |
+| `surface` | Surface 0 | `#363a4f` |
+| `selected` | Surface 1 | `#494d64` |
+| `border` | Surface 1 | `#494d64` |
+| `muted` | Subtext 0 | `#a5adcb` |
+| `dim` | Overlay 1 | `#8087a2` |
 
 ## Catppuccin Mocha
 
