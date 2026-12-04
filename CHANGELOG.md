@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Catppuccin Latte (light) and Catppuccin Macchiato (dark) themes for the Herdr desktop app, with the 16 ANSI colors, background, foreground and cursor of Ghostty's bundled themes.
+- Catppuccin Latte (light) and Catppuccin Macchiato (dark) themes for the Herdr desktop app, with the 16 ANSI colors, background, foreground and cursor of Ghostty's bundled themes. Props to [@kdo](https://github.com/kdo) for this feature ([#1](https://github.com/s3rgiosan/herdr-app-themes/pull/1)).
 
 ## [1.0.0] - 2026-12-04
 
