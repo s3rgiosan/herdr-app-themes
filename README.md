@@ -46,8 +46,11 @@ own built-in themes, set with `theme.name` in its `config.toml`.
 
 ## Theme maker
 
-A browser tool to make a new theme: a mock Herdr window with a color picker for
-every key, live contrast checks, and JSON export. It starts from any theme in
+A browser tool to make a new theme: a mock Herdr window, live contrast checks,
+and JSON export. You set a few basic colors and the 16 ANSI colors. Every other
+app color is worked out the way Herdr does it and stays out of the JSON until you
+change it under "Fine-tune". Hover a color to outline where it shows in the
+preview. App colors can be see-through (`#rrggbbaa`). It starts from any theme in
 `themes/`, a Herdr theme file, or a Ghostty theme, and has a pick-from-screen
 eyedropper in Chromium browsers.
 
