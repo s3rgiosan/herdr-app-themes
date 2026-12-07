@@ -1,74 +1,103 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Herdr theme maker</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48dGV4dCB5PSIuOWVtIiBmb250LXNpemU9IjkwIj7wn46oPC90ZXh0Pjwvc3ZnPg==">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font:13px/1.4 system-ui,sans-serif;background:#16161a;color:#ddd;display:grid;grid-template-columns:1fr 380px;height:100vh}
+body{margin:0;font:14px/1.45 system-ui,sans-serif;background:#16161a;color:#ddd;display:grid;grid-template-columns:1fr 410px;height:100vh}
 #stage{padding:20px;overflow:auto;display:flex;flex-direction:column;gap:14px}
 #panel{border-left:1px solid #2a2a30;overflow:auto;padding:14px;background:#1b1b20}
-h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin:18px 0 6px}
+h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin:18px 0 6px}
 h2:first-child{margin-top:0}
-.row{display:grid;grid-template-columns:24px 1fr 84px;gap:8px;align-items:center;padding:2px 4px;border-radius:5px}
+.row{display:grid;grid-template-columns:24px minmax(0,1fr) 24px 86px;gap:6px;align-items:center;padding:2px 4px;border-radius:5px}
 .row.flash{background:#ffffff22}
-.row label{font-family:ui-monospace,monospace;font-size:12px}
-.row .d{color:#e0a050;font-size:10px;margin-left:4px}
+.row label{font-family:ui-monospace,monospace;font-size:13px;cursor:default;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .d{white-space:nowrap;color:#999;font-size:11.5px;margin-left:6px;font-family:system-ui,sans-serif}
+.row .rst{width:24px;height:24px;padding:0;font-size:12px;color:#999}
+h2 .hint{display:block;text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:400;color:#8a8a92;margin-top:2px}
+#more{margin-top:20px}
+#more summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #3a3a44;border-radius:8px;background:#24242b;color:#eee;font-weight:600;font-size:14px}
+#more summary::-webkit-details-marker{display:none}
+#more summary::before{content:"";flex:none;width:7px;height:7px;margin:0 4px 0 2px;border:solid #b8c0d0;border-width:0 2px 2px 0;border-radius:1px;transform:rotate(-45deg);transition:transform .18s ease}
+#more[open] summary::before{transform:translateY(-2px) rotate(45deg)}
+#more summary:hover{background:#2c2c35;border-color:#4a4a56}
+#more summary small{margin-left:auto;font-weight:400;font-size:12.5px;color:#9a9aa2}
+#more[open] summary{margin-bottom:4px}
+.intro{color:#a0a0a8;font-size:13.5px;margin:18px 0 4px}
 button.sw{width:24px;height:24px;padding:0;border:1px solid #555;border-radius:4px}
 #pk{max-height:calc(100vh - 16px);overflow:auto;position:fixed;z-index:10;width:244px;background:#24242b;border:1px solid #3a3a44;border-radius:10px;padding:10px;box-shadow:0 10px 30px #000a;display:none}
 #sv{position:relative;height:150px;border-radius:6px;cursor:crosshair;touch-action:none}
 #hue{position:relative;height:14px;margin:10px 0;border-radius:7px;cursor:pointer;touch-action:none;background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
-#sv i,#hue i{position:absolute;width:14px;height:14px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #000a;transform:translate(-50%,-50%);pointer-events:none}
-#hue i{top:50%}
+#sv i,#hue i,#alp i{position:absolute;width:14px;height:14px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #000a;transform:translate(-50%,-50%);pointer-events:none}
+#hue i,#alp i{top:50%}
+#alp{position:relative;height:14px;margin:-2px 0 10px;border-radius:7px;cursor:pointer;touch-action:none}
+#alp[hidden]{display:none}
+.chkr{background-image:conic-gradient(#888 25%,#ccc 0 50%,#888 0 75%,#ccc 0);background-size:10px 10px}
+#win .hl{outline:2px solid #fff;outline-offset:1px;animation:hl .6s ease-in-out infinite alternate}
+#win #side.hl,#win #pane.hl,#win #tabs.hl,#win .dlg.hl,#win .crd.hl{outline-offset:-3px}
+@keyframes hl{from{outline-color:#fff}to{outline-color:#ffcc33}}
+.row.has-pv label{cursor:pointer;text-decoration:underline dotted #666;text-underline-offset:3px}
+.row.on{background:#ffffff10}
 #pk .top{display:flex;gap:6px;align-items:center}
 #pk .prev{width:30px;height:30px;border-radius:6px;border:1px solid #555;flex:none}
 #pk .pal{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:10px}
 #pk .pal button{height:20px;padding:0;border:1px solid #0006;border-radius:4px}
-#pk .lbl2{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.08em;margin-top:10px}
-input[type=text],select,textarea{background:#101014;color:#ddd;border:1px solid #333;border-radius:4px;padding:3px 6px;font:12px ui-monospace,monospace;width:100%}
+#pk .lbl2{font-size:11.5px;color:#888;text-transform:uppercase;letter-spacing:.08em;margin-top:10px}
+input[type=text],select,textarea{background:#101014;color:#ddd;border:1px solid #333;border-radius:4px;padding:3px 6px;font:13px ui-monospace,monospace;width:100%}
 .ansi{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
 .ansi button.sw{width:100%;height:28px}
 .bar{display:flex;gap:6px;flex-wrap:wrap}
 button{background:#2a2a32;color:#ddd;border:1px solid #3a3a44;border-radius:5px;padding:5px 10px;cursor:pointer;font:inherit}
 button:hover{background:#34343e}
-.chk{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:12px}
+.chk{display:grid;grid-template-columns:1fr auto;gap:3px 8px;font-size:13px}
 .chk b{font-family:ui-monospace,monospace;font-weight:600}
 .ok{color:#6c6}.warn{color:#ec6}.bad{color:#e66}.info{color:#999}
 small{color:#888}
 #legi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 #legi .cell{border-radius:8px;padding:10px 12px;border:1px solid #0004;font:13px system-ui,sans-serif;cursor:pointer}
-#legi .cell h4{margin:0 0 6px;font:600 10px system-ui;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+#legi .cell h4{margin:0 0 6px;font:600 11.5px system-ui;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
 #legi .ln{display:flex;justify-content:space-between;gap:8px}
-#legi .ln em{font:11px ui-monospace,monospace;font-style:normal}
+#legi .ln em{font:12px ui-monospace,monospace;font-style:normal}
 /* preview */
 #win{position:relative}
 .scrim{display:none;position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:2}
 #win.dim .scrim{display:block}
 .dlg{position:absolute;z-index:3;right:24px;bottom:24px;width:480px;display:grid;grid-template-columns:128px 1fr;background:var(--popover);border:1px solid var(--border);border-radius:12px;overflow:hidden;font:12px system-ui,sans-serif;box-shadow:0 12px 32px #0004;cursor:pointer}
 #win.nodlg .dlg{display:none}
-.dlg .nav{padding:12px 8px;display:flex;flex-direction:column;gap:2px}
+.dlg .nav{border-right:1px solid var(--border);padding:12px 8px;display:flex;flex-direction:column;gap:2px}
 .dlg .ttl{font-size:15px;padding:0 8px 10px}
 .dlg .ni{padding:6px 8px;border-radius:7px;color:var(--muted);display:flex;gap:8px}
 .dlg .ni i{font-style:normal;color:var(--dim)}
-.dlg .ni.sel{background:var(--raised);color:var(--foreground)}
-.dlg .cnt{padding:12px 12px 12px 4px}
+.dlg .ni.sel{background:var(--raised);color:var(--foreground)}.dlg .ni.sel i{color:var(--accent)}
+.dlg .cnt{padding:12px}
 .dlg .sec{color:var(--foreground);margin-bottom:2px}.dlg .note{color:var(--muted);margin-bottom:8px;font-size:11px}
-.dlg .crd{background:var(--surface);border-radius:9px}
+.dlg .crd{background:var(--surface);border:1px solid var(--border);border-radius:9px}
 .dlg .rw{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px}
 .dlg .rw+.rw{border-top:1px solid var(--border)}
 .dlg .lb{color:var(--foreground)}.dlg .ds{color:var(--muted);font-size:11px;margin-top:2px}
 .dlg .ctl{display:flex;gap:6px;align-items:center}
-.dlg .step,.dlg .btn,.dlg .fld{background:var(--raised);border-radius:6px;padding:4px 8px;color:var(--foreground);display:flex;gap:8px}
+.dlg .step,.dlg .btn,.dlg .fld{background:var(--raised);border:1px solid var(--border);border-radius:6px;padding:4px 8px;color:var(--foreground);display:flex;gap:8px}
 .dlg .step u{text-decoration:none;color:var(--muted)}.dlg .step b{font-weight:400;color:var(--foreground)}
 .dlg .tile{display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px;border:2px solid transparent;border-radius:8px}
 .dlg .tile.on{border-color:var(--accent)}
+.dlg .seg{display:flex;gap:2px;padding:2px;border:1px solid var(--border);border-radius:8px;background:var(--background)}
+.dlg .seg span{padding:3px 9px;border-radius:6px;color:var(--muted);border:1px solid transparent}
+.dlg .seg span.on{background:var(--raised);color:var(--foreground);border-color:var(--border)}
+.dlg .inp{background:var(--background);border:1px solid var(--input);border-radius:6px;padding:3px 8px;color:var(--foreground);min-width:110px}
+.dlg .sol{background:var(--solid);color:var(--solid_foreground);border-radius:6px;padding:4px 10px;font-weight:500}
+.dlg .tgl{width:32px;height:18px;border-radius:9px;background:var(--accent);position:relative}
+.dlg .tgl i{position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--accent_foreground)}
+.pill{background:color-mix(in srgb,var(--blocked) 15%,transparent);color:var(--blocked);border-radius:5px;padding:0 6px}
+.dot.ring{background:none!important;border:1.5px solid var(--idle)}
 .dlg .tile i{width:56px;height:22px;background:#fff;border-radius:5px;border:1px solid #0001}
 .dlg .tile em{font-style:normal;font-size:10px;color:var(--muted)}
-#msg{font-size:12px;color:#e0a050;margin-top:8px}#msg:empty{display:none}
+#msg{font-size:13px;color:#e0a050;margin-top:8px}#msg:empty{display:none}
 .sw.flash{outline:2px solid #fff}
-#sv:focus-visible,#hue:focus-visible{outline:2px solid #8af;outline-offset:2px}
-.opts{display:flex;gap:14px;font-size:12px;color:#999}.opts label{display:flex;gap:5px;align-items:center}
+#sv:focus-visible,#hue:focus-visible,#alp:focus-visible{outline:2px solid #8af;outline-offset:2px}
+.opts{display:flex;gap:14px;font-size:13px;color:#999}.opts label{display:flex;gap:5px;align-items:center}
 
-#win{--r:10px;display:grid;grid-template-columns:230px 1fr;min-height:640px;border-radius:var(--r);overflow:hidden;background:var(--canvas);padding:0;font:13px/1.4 system-ui,sans-serif;color:var(--foreground);border:1px solid #0006}
+#win{--r:10px;display:grid;grid-template-columns:230px 1fr;min-height:640px;border-radius:var(--r);overflow:hidden;background:var(--chrome);padding:0;font:13px/1.4 system-ui,sans-serif;color:var(--foreground);border:1px solid #0006}
 #side{background:var(--chrome);padding:10px;display:flex;flex-direction:column;gap:2px;cursor:pointer}
 #main{display:flex;flex-direction:column;min-width:0}
 #tabs{background:var(--chrome);display:flex;align-items:flex-end;gap:2px;padding:6px 8px 0;cursor:pointer}
@@ -76,8 +105,9 @@ small{color:#888}
 .tabs-r{margin-left:auto;display:flex;gap:16px;color:var(--muted);padding:0 8px 8px}
 .ph{font:13px system-ui,sans-serif;margin-bottom:10px;white-space:normal}.ph span{color:var(--dim)}
 .tab.on{background:var(--background);color:var(--foreground)}
-#pane{border:1px solid var(--accent);white-space:pre-wrap;background:var(--background);flex:1;padding:12px 16px;font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--tfg);position:relative;margin:0 8px 8px;border-radius:0 8px 8px 8px;cursor:pointer}
-.search{background:var(--raised);color:var(--dim);padding:6px 10px;border-radius:7px;margin-bottom:8px}
+#pane{border:1px solid var(--background);white-space:pre-wrap;background:var(--background);flex:1;padding:12px 16px;font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--tfg);position:relative;margin:0 8px 8px;border-radius:0 8px 8px 8px;cursor:pointer}
+.search{background:var(--hover);color:var(--dim);padding:6px 10px;border-radius:7px;margin-bottom:8px}
+.search:hover{background:var(--selected);color:var(--foreground)}
 .lbl{color:var(--dim);font-size:11px;padding:8px 8px 2px;display:flex;justify-content:space-between}.lbl.hd{font-size:12px}.lbl.grp.x{}
 .item{padding:5px 8px;border-radius:6px;display:flex;justify-content:space-between;color:var(--muted)}
 .item small{color:var(--dim)}
@@ -89,8 +119,8 @@ small{color:#888}
 </style></head><body>
 <div id="stage">
  <div id="win">
-  <div id="side">
-   <div class="search" data-k="raised">Search or run</div>
+  <div id="side" data-k="chrome">
+   <div class="search" data-k="hover">Search or run</div>
    <div class="lbl hd" data-k="dim">Spaces <span>▫ +</span></div>
    <div class="lbl grp" data-k="dim">Work <span>⌄</span></div>
    <div class="item" data-k="muted">notes-app <small data-k="dim">notes</small></div>
@@ -103,17 +133,17 @@ small{color:#888}
    <div class="item sel"><span><i class="dot" style="background:var(--working)" data-k="working"></i>my-project</span><small data-k="dim">&lt;1m</small></div>
    <div class="item"><span><i class="dot" style="background:var(--working)" data-k="working"></i>api-server</span><small data-k="dim">14m</small></div>
    <div class="lbl grp" style="color:var(--blocked)" data-k="blocked">Blocked <span>1</span></div>
-   <div class="item"><span><i class="dot" style="background:var(--blocked)" data-k="blocked"></i>notes-app</span><small data-k="dim">3m</small></div>
+   <div class="item"><span><i class="dot" style="background:var(--blocked)" data-k="blocked"></i>notes-app</span><small class="pill" data-k="blocked">Needs you</small></div>
    <div class="lbl grp" style="color:var(--done)" data-k="done">Done <span>1</span></div>
    <div class="item"><span><i class="dot" style="background:var(--done)" data-k="done"></i>side-quest</span><small data-k="dim">25m</small></div>
    <div class="lbl grp" data-k="dim">Idle <span>2</span></div>
-   <div class="item"><span><i class="dot" style="background:var(--idle)" data-k="idle"></i>docs</span><small data-k="dim">54m</small></div>
+   <div class="item"><span><i class="dot ring" data-k="idle"></i>docs</span><small data-k="dim">54m</small></div>
    <div class="item"><span><i class="dot" style="background:var(--unknown)" data-k="unknown"></i>scratch</span><small data-k="dim">–</small></div>
   </div>
   <div id="main">
    <div id="tabs" data-k="chrome"><div class="tab on" data-k="background">claude</div><div class="tab">zsh</div><div class="tab">+</div><div class="tabs-r" data-k="muted"><span>Files</span><span>Changes</span><span>Tasks</span></div></div>
    <div id="pane" data-k="background"><div class="ph"><b data-k="ui_foreground">Claude Code</b> <span data-k="dim">~/dev/my-project · feat/login</span></div>
-<span data-k="ansi8">~/dev/my-project</span> <span data-k="ansi2">feat/login</span> <span data-k="ansi5">❯</span> git status
+<span data-k="ansi8">~/dev/my-project</span> <span data-k="ansi2">feat/login</span> <span data-k="ansi5">❯</span> <span data-k="foreground">git status</span>
 <span data-k="ansi2">modified:</span>   README.md
 <span data-k="ansi1">deleted:</span>    old.json
 <span data-k="ansi3">warning:</span> <span data-k="ansi4">3 files</span> <span data-k="ansi6">changed</span>
@@ -135,9 +165,11 @@ small{color:#888}
      <div class="crd" data-k="surface">
       <div class="rw"><div><div class="lb" data-k="ui_foreground">Zoom</div><div class="ds" data-k="muted">Everything: terminals, panels, text.</div></div>
        <div class="ctl"><span class="step" data-k="raised"><u data-k="muted">−</u><b data-k="ui_foreground">100%</b><u data-k="muted">+</u></span><span class="btn" data-k="raised">Reset</span></div></div>
-      <div class="rw" data-k="border"><div class="lb" data-k="ui_foreground">Terminal font</div><div class="ctl"><span class="fld" data-k="raised">JetBrains Mono</span></div></div>
+      <div class="rw" data-k="border"><div class="lb" data-k="ui_foreground">Pane gaps</div><div class="ctl"><span class="seg" data-k="raised"><span class="on">Off</span><span data-k="muted">4</span><span data-k="muted">8</span></span></div></div>
+      <div class="rw" data-k="border"><div class="lb" data-k="ui_foreground">Machine</div><div class="ctl"><span class="inp" data-k="input">studio</span><span class="sol" data-k="solid"><span data-k="solid_foreground">Add</span></span></div></div>
+      <div class="rw" data-k="border"><div class="lb" data-k="ui_foreground">Branch in space rows</div><div class="ctl"><span class="tgl" data-k="accent"><i data-k="accent_foreground"></i></span></div></div>
       <div class="rw" data-k="border"><div class="lb" data-k="ui_foreground">Light</div>
-       <div class="ctl"><span class="tile"><i></i><em data-k="muted">Paper</em></span><span class="tile on"><i></i><em data-k="ui_foreground">Rose Pine</em></span></div></div>
+       <div class="ctl"><span class="tile"><i></i><em data-k="muted">Paper</em></span><span class="tile on" data-k="accent"><i></i><em data-k="ui_foreground">Rose Pine</em></span></div></div>
      </div>
     </div>
    </div>
@@ -147,7 +179,7 @@ small{color:#888}
  <div id="legi"></div>
  <small>Hover rows, tabs and buttons to see the <b>hover</b> color, and click any part of the preview to jump to its color. The strip above shows foreground, muted and dim text on four backgrounds (green passes, amber is 3–4.5, red is under 3; dim only needs 3); click a cell to jump to its background color. The preview approximates Herdr, so check the result in the real app with <code>maker/apply.sh</code>.</small>
 </div>
-<div id="pk" role="dialog" aria-label="Color picker"><div id="sv" role="slider" tabindex="0" aria-label="Saturation and brightness (arrow keys)"><i></i></div><div id="hue" role="slider" tabindex="0" aria-label="Hue (left and right arrow keys)" aria-valuemin="0" aria-valuemax="360"><i></i></div><div class="top"><span class="prev"></span><input type="text" id="pkhex" maxlength="7" aria-label="Hex color"><button id="eye" title="Pick any color on screen" aria-label="Pick a color from the screen" hidden>⌖</button></div><div class="lbl2">In this theme</div><div class="pal" id="pal"></div></div>
+<div id="pk" role="dialog" aria-label="Color picker"><div id="sv" role="slider" tabindex="0" aria-label="Saturation and brightness (arrow keys)"><i></i></div><div id="hue" role="slider" tabindex="0" aria-label="Hue (left and right arrow keys)" aria-valuemin="0" aria-valuemax="360"><i></i></div><div id="alp" class="chkr" role="slider" tabindex="0" aria-label="Opacity (left and right arrow keys)" aria-valuemin="0" aria-valuemax="100" title="Opacity: only app colors (colors.*) can be see-through"><i></i></div><div class="top"><span class="prev"></span><input type="text" id="pkhex" maxlength="9" aria-label="Hex color"><button id="eye" title="Pick any color on screen" aria-label="Pick a color from the screen" hidden>⌖</button></div><div class="lbl2">In this theme</div><div class="pal" id="pal"></div></div>
 <div id="panel">
  <div class="bar" style="margin-bottom:10px">
   <select id="preset" style="flex:1"></select>
@@ -161,30 +193,56 @@ small{color:#888}
 </div>
 <script>
 const PRESETS=/*PRESETS*/{};
+// the few colors most themes set; Herdr works out everything in GROUPS from background and the ANSI colors
+const BASICS=["background","foreground","accent","chrome","cursor","selection"];
 const GROUPS={
- "Terminal":["background","foreground","cursor","selection"],
- "App copies":["ui_foreground","ui_background","ui_cursor","ui_selection"],
- "Surfaces":["canvas","chrome","surface","popover","raised","hover","selected","border","input"],
- "Text":["muted","dim"],
- "Accent":["accent","accent_foreground","ring","solid","solid_foreground"],
- "Status":["working","blocked","done","idle","unknown"]};
+ "Surfaces":["Panels, popovers and fields. Worked out from background; hover, selected, border and input are see-through.",["surface","popover","raised","hover","selected","border","input"]],
+ "App text":["App text is near-white on dark themes and near-black on light ones, not the terminal foreground.",["ui_foreground","muted","dim"]],
+ "Accent":["Text on the accent, and solid buttons.",["accent_foreground","solid","solid_foreground"]],
+ "Status":["Agent status labels and dots. Default to ANSI yellow, red and blue.",["working","blocked","done","idle","unknown"]],
+ "Rarely needed":["Not drawn by Herdr's built-in layout. ring is the focus ring of Herdr's own text fields; canvas sits behind cards in custom layouts.",["ring","canvas"]],
+ "Overrides":["Painted over the Basics values. Herdr still works the other colors out from the Basics background.",["ui_background","ui_cursor","ui_selection"]]};
+const MORE=Object.values(GROUPS).flatMap(g=>g[1]);
 const TOP=["background","foreground","cursor","selection"];
-const COLOR_KEYS=Object.values(GROUPS).flat();
+const COLOR_KEYS=[...BASICS,...MORE];
 const ANSI=[...Array(16)].map((_,i)=>"ansi"+i);
-// keys a theme leaves out are filled for the preview only; they stay out of the export until you edit them
-const FALLBACK={ui_foreground:"foreground",ui_background:"background",ui_cursor:"cursor",ui_selection:"selection",canvas:"chrome",surface:"chrome",popover:"background",raised:"selected",hover:"selected",input:"selected",accent_foreground:"background",ring:"accent",solid:"foreground",solid_foreground:"background",working:"accent",blocked:"ansi3",done:"ansi2",idle:"dim",unknown:"dim"};
+// colors left on default are recomputed live with herdr() and left out of the export, so Herdr works them out itself
+// badge for a default that is a straight copy of another color
+const COPY={cursor:"foreground",surface:"background",ui_background:"background",ui_cursor:"cursor",ui_selection:"selection",accent:"ansi4",accent_foreground:"background",working:"ansi3",blocked:"ansi1",done:"ansi4"};
 const label=k=>k.startsWith("ui_")?"colors."+k.slice(3):k;
 let T={},defaulted=new Set();
 const $=s=>document.querySelector(s);
 // colors: every value that reaches the page goes through normHex
-function normHex(v){if(typeof v!=="string")return null;let s=v.trim().replace(/^#/,"");if(/^[0-9a-f]{3}$/i.test(s))s=s.replace(/./g,c=>c+c);return/^[0-9a-f]{6}$/i.test(s)?"#"+s.toLowerCase():null}
+// #rgb, #rrggbb or #rrggbbaa (Herdr's see-through colors use alpha)
+function normHex(v){if(typeof v!=="string")return null;let s=v.trim().replace(/^#/,"");if(/^[0-9a-f]{3}$/i.test(s))s=s.replace(/./g,c=>c+c);return/^([0-9a-f]{6}|[0-9a-f]{8})$/i.test(s)?"#"+s.toLowerCase():null}
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const cr=(a,b)=>{let x=lum(a),y=lum(b);if(x<y)[x,y]=[y,x];return(x+.05)/(y+.05)};
+// the opaque color a key paints: a see-through color is blended over `on` (the key it sits on in a check),
+// else over its usual backdrop; "background" is what the window shows, painted over chrome; chrome is the outermost layer
+const BACKDROP={hover:"chrome",selected:"chrome",border:"surface",input:"background",ui_background:"chrome"};
+function pc(k,on){if(k==="background")k="ui_background";if(on==="background")on="ui_background";const v=T[k];if(v.length<9||k==="chrome")return v.slice(0,7);
+ return mixc(pc(on||BACKDROP[k]||"background"),v.slice(0,7),parseInt(v.slice(7),16)/255)}
 const mixc=(a,b,t)=>"#"+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,"0")).join("");
-function derive(bg,fg){const dark=lum(bg)<.5,sh=t=>mixc(bg,"#000000",t),up=t=>mixc(bg,fg,t);
- return{cursor:fg,selection:up(.2),chrome:sh(dark?.25:.04),canvas:sh(dark?.45:.08),selected:up(.18),border:up(.18),muted:mixc(fg,bg,.3),dim:mixc(fg,bg,.5),accent:"#89b4fa"}}
+// herdr(t): the value Herdr uses for every derived color when the theme leaves it out, worked out from
+// t.background (light or dark by unlinearized luminance), t.selection, t.cursor and the ANSI colors
+const isLight=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);return .2126*c[0]+.7152*c[1]+.0722*c[2]>.5};
+function herdr(t){const bg=t.background.slice(0,7),light=isLight(bg),fg=light?"#1b1b1e":"#eeeeef",m=(a,b,x)=>mixc(a,b,x);
+ const L=light?{popover:bg,raised:m(bg,"#000000",.035),hover:"#0000000c",selected:"#00000012",border:"#00000017",input:"#00000026",canvas:m(bg,"#e8e8e2",.2),chrome:m(bg,"#e8e8e2",.6)}
+  :{popover:m(bg,"#ffffff",.06),raised:m(bg,"#ffffff",.09),hover:"#ffffff0e",selected:"#ffffff17",border:"#ffffff18",input:"#ffffff24",canvas:m(bg,"#000000",.16),chrome:m(bg,"#000000",.32)};
+ return{...L,ui_background:t.background,ui_foreground:fg,surface:bg,muted:m(bg,fg,light?.66:.6),dim:m(bg,fg,light?.56:.38),
+  accent:t.ansi4,accent_foreground:bg,solid:fg,solid_foreground:light?"#ffffff":m(bg,"#000000",.28),ring:m(bg,fg,.7),
+  ui_selection:t.selection,ui_cursor:t.cursor,working:t.ansi3,blocked:t.ansi1,done:t.ansi4,idle:m(bg,fg,.38),unknown:m(bg,fg,.38)}}
+// recompute every defaulted color, so they track your edits to background, foreground and the ANSI colors
+function resolve(){
+ if(defaulted.has("cursor"))T.cursor=T.foreground;
+ // Herdr requires selection; this guess only fills a theme that left it out, and the export then includes it
+ if(defaulted.has("selection"))T.selection=mixc(T.background,T.foreground,.2);
+ const D=herdr(T);for(const k of defaulted)if(k in D)T[k]=D[k]}
+// background, foreground and selection are always in the JSON (Herdr requires them): a missing one is a guess, not "auto"
+const REQUIRED=["background","foreground","selection"];
+const follows=k=>REQUIRED.includes(k)?"guess":COPY[k]?"= "+label(COPY[k]):"auto";
 const isObj=o=>o&&typeof o==="object"&&!Array.isArray(o);
-function flat(j,bad){const t={};const put=(k,v)=>{const h=normHex(v);if(h)t[k]=h;else bad.push(k)};
+function flat(j,bad,opaque){const t={};const put=(k,v)=>{const h=normHex(v);if(!h)bad.push(k);else if(h.length===7||canAlpha(k))t[k]=h;else{t[k]=h.slice(0,7);opaque.push(k)}};
  const c=isObj(j.colors)?j.colors:{};
  // top-level background/foreground/cursor/selection are the terminal colors; colors.* are separate app colors
  COLOR_KEYS.forEach(k=>{if(TOP.includes(k))return;const jk=k.startsWith("ui_")?k.slice(3):k;if(jk in c)put(k,c[jk])});
@@ -192,66 +250,96 @@ function flat(j,bad){const t={};const put=(k,v)=>{const h=normHex(v);if(h)t[k]=h
  if(Array.isArray(j.ansi))j.ansi.slice(0,16).forEach((v,i)=>put("ansi"+i,v));
  return t}
 function setTheme(j){if(!isObj(j))throw Error("expected a JSON object");
- const bad=[],t=flat(j,bad),d=new Set();
+ const bad=[],opaque=[],t=flat(j,bad,opaque),d=new Set();
  ANSI.forEach(k=>{if(!t[k])t[k]="#888888"});
  if(!t.background){t.background="#1e1e2e";d.add("background")}
  if(!t.foreground){t.foreground="#cdd6f4";d.add("foreground")}
- const D=derive(t.background,t.foreground);
- for(const k in D)if(!t[k]){t[k]=D[k];d.add(k)}
- for(let p=0;p<3;p++)COLOR_KEYS.forEach(k=>{if(!t[k]&&FALLBACK[k]&&t[FALLBACK[k]]){t[k]=t[FALLBACK[k]];d.add(k)}});
  COLOR_KEYS.forEach(k=>{if(!t[k]){t[k]="#888888";d.add(k)}});
  T=t;defaulted=d;build();render();
- $("#msg").textContent=bad.length?"Ignored "+bad.length+" value"+(bad.length>1?"s":"")+" that "+(bad.length>1?"are":"is")+" not a hex color: "+[...new Set(bad)].join(", "):""}
-function build(){const g=$("#groups");g.textContent="";
- for(const [n,keys] of Object.entries(GROUPS)){const h=document.createElement("h2");h.textContent=n;g.append(h);keys.forEach(k=>g.append(row(k)))}
- const h=document.createElement("h2");h.textContent="ANSI (0–7 normal, 8–15 bright)";g.append(h);
+ $("#msg").textContent=[bad.length?"Ignored "+bad.length+" value"+(bad.length>1?"s":"")+" that "+(bad.length>1?"are":"is")+" not a hex color: "+[...new Set(bad)].join(", ")+".":"",
+  opaque.length?"Dropped the opacity of "+[...new Set(opaque)].join(", ")+": only colors.* accept it.":""].filter(Boolean).join(" ")}
+function h2(t,hint){const h=document.createElement("h2");h.textContent=t;
+ if(hint){const s=document.createElement("small");s.className="hint";s.textContent=hint;h.append(s)}return h}
+function build(){const g=$("#groups"),open=$("#more")?.open;g.textContent="";
+ const p=document.createElement("p");p.className="intro";
+ p.textContent="Set the basics and the ANSI colors. Colors marked auto or = follow them and stay out of the JSON, so Herdr works them out; ↺ puts a color back to that.";
+ g.append(p,h2("Basics"));BASICS.forEach(k=>g.append(row(k)));
+ g.append(h2("ANSI (0–7 normal, 8–15 bright)"));
  const a=document.createElement("div");a.className="ansi";
- ANSI.forEach(k=>{const c=document.createElement("button");c.className="sw";c.dataset.k=k;c.onclick=()=>openPk(k,c);a.append(c)});
- g.append(a)}
+ ANSI.forEach(k=>{const c=document.createElement("button");c.className="sw";c.dataset.k=k;c.onclick=()=>openPk(k,c);c.onmouseenter=()=>hl(k,true);c.onmouseleave=()=>hl(k,false);a.append(c)});
+ g.append(a);
+ const m=document.createElement("details");m.id="more";m.open=!!open;m.append(document.createElement("summary"));
+ for(const [n,[hint,keys]] of Object.entries(GROUPS)){m.append(h2(n,hint));keys.forEach(k=>m.append(row(k)))}
+ g.append(m)}
+// preview elements carry data-k; the overrides paint the same elements as the colors they override
+const PV={ui_background:"background",ui_cursor:"cursor",ui_selection:"selection"};
+const pvEls=k=>[...document.querySelectorAll(`#win [data-k="${PV[k]||k}"]`)].filter(e=>e.offsetParent);
+let hlT=0;
+function hl(k,on){clearTimeout(hlT);document.querySelectorAll("#win .hl").forEach(e=>e.classList.remove("hl"));if(on)pvEls(k).forEach(e=>e.classList.add("hl"))}
 function row(k){const r=document.createElement("div");r.className="row";r.dataset.row=k;
  const b=document.createElement("button");b.className="sw";b.dataset.k=k;b.onclick=()=>openPk(k,b);
  const l=document.createElement("label");l.textContent=label(k);
- if(defaulted.has(k)){const d=document.createElement("span");d.className="d";d.title="not in the loaded theme; the preview uses a guess and the export leaves it out";d.textContent="default";l.append(d)}
- const i=document.createElement("input");i.type="text";i.dataset.t=k;i.maxLength=7;i.setAttribute("aria-label",label(k)+" hex");
- i.onchange=e=>{const v=normHex(e.target.value);if(v){T[k]=v;defaulted.delete(k);l.querySelector(".d")?.remove()}render()};
- r.append(b,l,i);return r}
-const CHECKS=[["foreground","background",4.5],["muted","background",4.5],["dim","background",3],["muted","surface",4.5],["ui_foreground","selected",4.5],["foreground","selection",4.5],["accent_foreground","accent",4.5],["solid_foreground","solid",4.5],["ui_foreground","popover",4.5],["chrome","background",0]];
-function render(){
- $("#legi").innerHTML=["background","surface","chrome","selected"].map(b=>`<div class="cell" data-bg="${b}" style="background:${T[b]}"><h4 style="color:${T.ui_foreground}">${b}</h4>`+
-  ["ui_foreground","muted","dim"].map(f=>{const r=cr(T[f],T[b]);const min=f==="dim"?3:4.5;const c=r>=min?"#3a3":r>=3?"#a80":"#c33";
+ const d=document.createElement("span");d.className="d";d.title="Not in the JSON: Herdr works this color out. The preview follows the color named here.";l.append(d);
+ const x=document.createElement("button");x.className="rst";x.textContent="↺";x.title=REQUIRED.includes(k)?"Back to a suggested value (Herdr requires it, so it stays in the JSON)":"Back to default (left out of the JSON)";x.setAttribute("aria-label","Reset "+label(k)+" to default");
+ x.onclick=()=>{defaulted.add(k);render();if(pkKey===k&&pk.style.display==="block"){[H,S,V]=hex2hsv(T[k]);A=alphaOf(T[k]);pkPaint()}};
+ const i=document.createElement("input");i.type="text";i.dataset.t=k;i.maxLength=9;i.setAttribute("aria-label",label(k)+" hex");
+ i.onchange=e=>{let v=normHex(e.target.value);if(v){if(!canAlpha(k))v=v.slice(0,7);T[k]=v;defaulted.delete(k)}render()};
+ // hover a row to outline where the color shows in the preview; click its name to scroll there
+ r.onmouseenter=()=>hl(k,true);r.onmouseleave=()=>hl(k,false);
+ l.onclick=()=>{const e=pvEls(k)[0];if(!e)return;e.scrollIntoView({block:"nearest",behavior:"smooth"});hl(k,true);clearTimeout(hlT);hlT=setTimeout(()=>{if(!r.matches(":hover"))hl(k,false)},1500)};
+ r.append(b,l,x,i);return r}
+const CHECKS=[["foreground","background",4.5],["ui_foreground","chrome",4.5],["muted","chrome",4.5],["dim","chrome",3],["muted","surface",4.5],["ui_foreground","selected",4.5],["foreground","ui_selection",4.5],["accent_foreground","accent",4.5],["solid_foreground","solid",4.5],["ui_foreground","popover",4.5],["chrome","background",0]];
+function render(){resolve();
+ document.querySelectorAll("#groups .row").forEach(r=>{const k=r.dataset.row,on=defaulted.has(k);
+  r.querySelector(".d").textContent=on?follows(k):"";r.querySelector(".d").title=REQUIRED.includes(k)?"Missing from the loaded theme. Herdr requires it, so the JSON includes this suggested value.":"Not in the JSON: Herdr works this color out.";r.querySelector("label").title=label(k)+(on?" ("+follows(k)+")":"");const pv=pvEls(k).length;r.classList.toggle("has-pv",!!pv);r.title=pv?"":k==="ring"?"Focus ring of Herdr's own text fields; not drawn in this preview":k==="canvas"?"Behind cards in custom layouts; Herdr's built-in layout doesn't use it":"Not shown in the preview";r.querySelector(".rst").style.visibility=on||k==="background"||k==="foreground"?"hidden":"visible"});
+ const set=MORE.filter(k=>!defaulted.has(k)).length;
+ $("#more summary").innerHTML="Fine-tune "+MORE.length+" more colors <small>"+(set?set+" set by this theme":"all on default")+"</small>";
+ $("#legi").innerHTML=["background","surface","chrome","selected"].map(b=>`<div class="cell" data-bg="${b}" style="background:${pc(b)}"><h4 style="color:${T.ui_foreground}">${b}</h4>`+
+  ["ui_foreground","muted","dim"].map(f=>{const r=cr(pc(f,b),pc(b));const min=f==="dim"?3:4.5;const c=r>=min?"#3a3":r>=3?"#a80":"#c33";
    return `<div class="ln" data-f="${f}" style="color:${T[f]}"><span>${label(f).replace("colors.","")} text</span><em style="color:${T[f]}">${r.toFixed(1)} <b style="color:${c}">●</b></em></div>`}).join("")+`</div>`).join("");
  const w=$("#win");for(const k of [...COLOR_KEYS,...ANSI])w.style.setProperty("--"+k,T[k]);
- w.style.setProperty("--foreground",T.ui_foreground);w.style.setProperty("--tfg",T.foreground);
+ // the window paints the colors.* overrides; the terminal text is the top-level foreground
+ for(const k of ["foreground","background","cursor","selection"])w.style.setProperty("--"+k,T["ui_"+k]);w.style.setProperty("--tfg",T.foreground);
  w.querySelectorAll("[data-k^=ansi]").forEach(e=>e.style.color=T[e.dataset.k]);
- document.querySelectorAll("#panel .sw").forEach(e=>{const k=e.dataset.k;e.style.background=T[k];e.setAttribute("aria-label",k.replace(/^ansi(\d+)$/,"ansi $1")+" "+T[k])});
+ document.querySelectorAll("#panel .sw").forEach(e=>{const k=e.dataset.k,x=T[k];e.style.background=x.length===9?`linear-gradient(${x},${x}),conic-gradient(#888 25%,#ccc 0 50%,#888 0 75%,#ccc 0) 0 0/8px 8px`:x;e.setAttribute("aria-label",k.replace(/^ansi(\d+)$/,"ansi $1")+" "+T[k])});
  document.querySelectorAll("[data-t]").forEach(e=>e.value=T[e.dataset.t]);
- $("#chk").innerHTML=CHECKS.map(([a,b,min])=>{const r=cr(T[a],T[b]);const c=min===0?"info":r>=min?"ok":r>=3?"warn":"bad";
-  return `<span>${label(a)} on ${b}${min?` <small>(≥${min})</small>`:" <small>(separation)</small>"}</span><b class="${c}">${r.toFixed(1)}</b>`}).join("");
+ $("#chk").innerHTML=CHECKS.map(([a,b,min])=>{const r=cr(pc(a,b),pc(b));const c=min===0?"info":r>=min?"ok":r>=3?"warn":"bad";
+  return `<span>${label(a)} on ${label(b)}${min?` <small>(≥${min})</small>`:" <small>(separation)</small>"}</span><b class="${c}">${r.toFixed(1)}</b>`}).join("");
  $("#out").value=JSON.stringify(toJSON(),null,2)}
-// export: colors still marked "default" are left out so Herdr derives them itself
-function toJSON(){const keep=k=>!defaulted.has(k);const o={background:T.background,foreground:T.foreground};
- if(keep("selection"))o.selection=T.selection;if(keep("cursor"))o.cursor=T.cursor;o.ansi=ANSI.map(k=>T[k]);o.colors={};
+// export: colors still marked "default" are left out so Herdr works them out; background, foreground and selection are required
+function toJSON(){const keep=k=>!defaulted.has(k);const o={background:T.background,foreground:T.foreground,selection:T.selection};
+ if(keep("cursor"))o.cursor=T.cursor;o.ansi=ANSI.map(k=>T[k]);o.colors={};
  for(const k of COLOR_KEYS){if(TOP.includes(k)||!keep(k))continue;o.colors[k.startsWith("ui_")?k.slice(3):k]=T[k]}return o}
 const syncOpts=()=>{$("#win").classList.toggle("nodlg",!$("#odlg").checked);$("#win").classList.toggle("dim",$("#odim").checked)};
 $("#odlg").onchange=$("#odim").onchange=syncOpts;syncOpts();
 // preview click → control
-function flash(r){r.scrollIntoView({block:"center"});r.classList.add("flash");setTimeout(()=>r.classList.remove("flash"),700)}
+function flash(r){const m=r.closest("details");if(m)m.open=true;r.scrollIntoView({block:"center"});r.classList.add("flash");setTimeout(()=>r.classList.remove("flash"),700)}
 $("#legi").onclick=e=>{const l=e.target.closest("[data-f]"),c=e.target.closest("[data-bg]");const k=l&&e.shiftKey?l.dataset.f:c&&c.dataset.bg;const r=k&&document.querySelector(`[data-row="${k}"]`);if(r)flash(r)};
 $("#win").onclick=e=>{const n=e.target.closest("[data-k]");if(!n)return;const k=n.dataset.k;const r=document.querySelector(`[data-row="${k}"]`)||document.querySelector(`#panel [data-k="${k}"]`);if(r)flash(r)};
 // color picker
-const pk=$("#pk"),sv=$("#sv"),hue=$("#hue");let pkKey=null,pkEl=null,H=0,S=0,V=0;
+const pk=$("#pk"),sv=$("#sv"),hue=$("#hue"),alp=$("#alp");let pkKey=null,pkEl=null,H=0,S=0,V=0,A=1;
+// Herdr accepts #rrggbbaa only in colors.*; the top-level colors and the ANSI colors must be #rrggbb
+const canAlpha=k=>!TOP.includes(k)&&!k.startsWith("ansi");
+const alphaOf=x=>x.length===9?parseInt(x.slice(7),16)/255:1;
+const withA=(x,a)=>a>=.999?x.slice(0,7):x.slice(0,7)+Math.round(a*255).toString(16).padStart(2,"0");
 const hsv2hex=(h,s,v)=>{const f=n=>{const k=(n+h/60)%6;return v-v*s*Math.max(0,Math.min(k,4-k,1))};return"#"+[f(5),f(3),f(1)].map(x=>Math.round(x*255).toString(16).padStart(2,"0")).join("")};
 const hex2hsv=x=>{const [r,g,b]=[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255);const m=Math.max(r,g,b),d=m-Math.min(r,g,b);let h=d===0?H:m===r?60*(((g-b)/d+6)%6):m===g?60*((b-r)/d+2):60*((r-g)/d+4);return[h,m===0?0:d/m,m]};
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 function pkPaint(){sv.style.background=`linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,${hsv2hex(H,1,1)})`;
  const i=sv.firstChild;i.style.left=S*100+"%";i.style.top=(1-V)*100+"%";hue.firstChild.style.left=H/360*100+"%";
  sv.setAttribute("aria-valuetext","saturation "+Math.round(S*100)+"%, brightness "+Math.round(V*100)+"%");hue.setAttribute("aria-valuenow",Math.round(H));
- const x=T[pkKey];pk.querySelector(".prev").style.background=x;if(document.activeElement!==$("#pkhex"))$("#pkhex").value=x}
-function pkApply(x){T[pkKey]=x;defaulted.delete(pkKey);document.querySelector(`[data-row="${pkKey}"] .d`)?.remove();render();pkPaint()}
-const pkHSV=()=>pkApply(hsv2hex(H,S,V));
-function pkHex(x){[H,S,V]=hex2hsv(x);pkApply(x)}
+ const x=T[pkKey],rgb=x.slice(0,7);
+ alp.hidden=!canAlpha(pkKey);alp.style.backgroundImage=`linear-gradient(90deg,${rgb}00,${rgb}),conic-gradient(#888 25%,#ccc 0 50%,#888 0 75%,#ccc 0)`;alp.style.backgroundSize="100% 100%,10px 10px";
+ alp.firstChild.style.left=A*100+"%";alp.setAttribute("aria-valuenow",Math.round(A*100));
+ const pv=pk.querySelector(".prev");pv.classList.add("chkr");pv.style.backgroundImage=`linear-gradient(${x},${x}),conic-gradient(#888 25%,#ccc 0 50%,#888 0 75%,#ccc 0)`;pv.style.backgroundSize="100% 100%,10px 10px";
+ if(document.activeElement!==$("#pkhex"))$("#pkhex").value=x}
+function pkApply(x){T[pkKey]=x;defaulted.delete(pkKey);render();pkPaint()}
+const pkHSV=()=>pkApply(withA(hsv2hex(H,S,V),canAlpha(pkKey)?A:1));
+function pkHex(x){if(!canAlpha(pkKey))x=x.slice(0,7);[H,S,V]=hex2hsv(x);A=alphaOf(x);pkApply(x)}
 function drag(el,fn){const end=()=>el.onpointermove=null;el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);fn(e);el.onpointermove=fn};el.onpointerup=end;el.onpointercancel=end;el.onlostpointercapture=end}
 drag(sv,e=>{const r=sv.getBoundingClientRect();S=clamp((e.clientX-r.left)/r.width,0,1);V=1-clamp((e.clientY-r.top)/r.height,0,1);pkHSV()});
+drag(alp,e=>{const r=alp.getBoundingClientRect();A=clamp((e.clientX-r.left)/r.width,0,1);pkHSV()});
+alp.onkeydown=e=>{const d=e.shiftKey?.1:.02,m={ArrowLeft:-d,ArrowRight:d}[e.key];if(m===undefined)return;e.preventDefault();A=clamp(A+m,0,1);pkHSV()};
 drag(hue,e=>{const r=hue.getBoundingClientRect();H=clamp((e.clientX-r.left)/r.width*360,0,359.9);pkHSV()});
 sv.onkeydown=e=>{const d=e.shiftKey?.1:.02,m={ArrowLeft:[-d,0],ArrowRight:[d,0],ArrowUp:[0,d],ArrowDown:[0,-d]}[e.key];if(!m)return;e.preventDefault();S=clamp(S+m[0],0,1);V=clamp(V+m[1],0,1);pkHSV()};
 hue.onkeydown=e=>{const d=e.shiftKey?10:2,m={ArrowLeft:-d,ArrowRight:d}[e.key];if(m===undefined)return;e.preventDefault();H=clamp(H+m,0,359.9);pkHSV()};
@@ -260,7 +348,7 @@ $("#pkhex").onblur=()=>{$("#pkhex").value=T[pkKey]};
 function placePk(){if(pk.style.display!=="block"||!pkEl)return;const r=pkEl.getBoundingClientRect(),w=pk.offsetWidth,h=pk.offsetHeight,m=8;
  let left=r.left-w-10;if(left<m)left=r.right+10;left=Math.max(m,Math.min(left,innerWidth-w-m));
  const top=Math.max(m,Math.min(r.top-20,innerHeight-h-m));pk.style.left=left+"px";pk.style.top=top+"px"}
-function openPk(k,el){pkKey=k;pkEl=el;[H,S,V]=hex2hsv(T[k]);
+function openPk(k,el){pkKey=k;pkEl=el;[H,S,V]=hex2hsv(T[k]);A=alphaOf(T[k]);
  const pal=$("#pal");pal.textContent="";[...new Set(Object.values(T))].forEach(c=>{const b=document.createElement("button");b.style.background=c;b.dataset.c=c;b.title=c;b.setAttribute("aria-label",c);pal.append(b)});
  pk.style.display="block";pkPaint();placePk();$("#pkhex").focus();$("#pkhex").select()}
 function closePk(restore){if(pk.style.display!=="block")return;pk.style.display="none";if(restore&&pkEl)pkEl.focus()}
@@ -277,12 +365,11 @@ $("#load").onclick=()=>$("#file").click();
 // Ghostty themes: "key = value" lines (background, foreground, cursor-color, selection-background, palette = N=#hex)
 function fromGhostty(text){const g={},pal=[];
  for(const l of text.split(/\r?\n/)){if(l.trim()[0]==="#")continue;const m=l.match(/^\s*([\w-]+)\s*=\s*(.+?)\s*$/);if(!m)continue;
-  if(m[1]==="palette"){const q=m[2].match(/^(\d+)\s*=\s*(\S+)$/),h=q&&normHex(q[2]);if(h&&+q[1]<16)pal[+q[1]]=h}else{const h=normHex(m[2]);if(h)g[m[1]]=h}}
+  if(m[1]==="palette"){const q=m[2].match(/^(\d+)\s*=\s*(\S+)$/),h=q&&normHex(q[2]);if(h&&+q[1]<16)pal[+q[1]]=h.slice(0,7)}else{const h=normHex(m[2]);if(h)g[m[1]]=h.slice(0,7)}}
  if(!g.background||!g.foreground)throw Error("not a Ghostty theme (needs background and foreground)");
- const bg=g.background,fg=g.foreground,D=derive(bg,fg),a=i=>pal[i]||fg;
- return{background:bg,foreground:fg,cursor:g["cursor-color"]||fg,selection:g["selection-background"]||D.selection,ansi:ANSI.map((_,i)=>a(i)),
-  colors:{chrome:D.chrome,canvas:D.canvas,surface:mixc(bg,fg,.07),popover:bg,raised:mixc(bg,fg,.12),hover:mixc(bg,fg,.12),selected:D.selected,border:D.border,input:D.border,
-   muted:D.muted,dim:D.dim,accent:a(4),accent_foreground:bg,ring:a(4),solid:fg,solid_foreground:bg,working:a(4),blocked:a(3),done:a(2),idle:D.dim,unknown:mixc(fg,bg,.65)}}}
+ // terminal colors only: Herdr works out the app colors from them
+ const bg=g.background,fg=g.foreground;
+ return{background:bg,foreground:fg,...(g["cursor-color"]&&{cursor:g["cursor-color"]}),selection:g["selection-background"]||mixc(bg,fg,.2),ansi:ANSI.map((_,i)=>pal[i]||fg)}}
 function loadText(t,name){let j;try{j=JSON.parse(t)}catch{try{j=fromGhostty(t)}catch(x){alert("Couldn't read that as Herdr JSON or a Ghostty theme: "+x.message);render();return}}
  tryTheme(j,name)}
 $("#file").onchange=async e=>{const f=e.target.files[0];if(f)loadText(await f.text(),f.name);e.target.value=""};
