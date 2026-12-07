@@ -217,12 +217,14 @@ const $=s=>document.querySelector(s);
 function normHex(v){if(typeof v!=="string")return null;let s=v.trim().replace(/^#/,"");if(/^[0-9a-f]{3}$/i.test(s))s=s.replace(/./g,c=>c+c);return/^([0-9a-f]{6}|[0-9a-f]{8})$/i.test(s)?"#"+s.toLowerCase():null}
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const cr=(a,b)=>{let x=lum(a),y=lum(b);if(x<y)[x,y]=[y,x];return(x+.05)/(y+.05)};
-// the opaque color a key paints: see-through colors are blended over what they sit on, "background" is what the window shows
-const BACKDROP={hover:"chrome",selected:"chrome",border:"surface",input:"background"};
-function pc(k){if(k==="background")k="ui_background";const v=T[k];if(v.length<9||k==="ui_background")return v.slice(0,7);
- return mixc(pc(BACKDROP[k]||"background"),v.slice(0,7),parseInt(v.slice(7),16)/255)}
+// the opaque color a key paints: a see-through color is blended over `on` (the key it sits on in a check),
+// else over its usual backdrop; "background" is what the window shows, painted over chrome; chrome is the outermost layer
+const BACKDROP={hover:"chrome",selected:"chrome",border:"surface",input:"background",ui_background:"chrome"};
+function pc(k,on){if(k==="background")k="ui_background";if(on==="background")on="ui_background";const v=T[k];if(v.length<9||k==="chrome")return v.slice(0,7);
+ return mixc(pc(on||BACKDROP[k]||"background"),v.slice(0,7),parseInt(v.slice(7),16)/255)}
 const mixc=(a,b,t)=>"#"+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,"0")).join("");
-// Herdr's own defaults: a port of resolve() in herdr-app src/settings.rs (light/dark from unlinearized luminance)
+// herdr(t): the value Herdr uses for every derived color when the theme leaves it out, worked out from
+// t.background (light or dark by unlinearized luminance), t.selection, t.cursor and the ANSI colors
 const isLight=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);return .2126*c[0]+.7152*c[1]+.0722*c[2]>.5};
 function herdr(t){const bg=t.background.slice(0,7),light=isLight(bg),fg=light?"#1b1b1e":"#eeeeef",m=(a,b,x)=>mixc(a,b,x);
  const L=light?{popover:bg,raised:m(bg,"#000000",.035),hover:"#0000000c",selected:"#00000012",border:"#00000017",input:"#00000026",canvas:m(bg,"#e8e8e2",.2),chrome:m(bg,"#e8e8e2",.6)}
@@ -240,7 +242,7 @@ function resolve(){
 const REQUIRED=["background","foreground","selection"];
 const follows=k=>REQUIRED.includes(k)?"guess":COPY[k]?"= "+label(COPY[k]):"auto";
 const isObj=o=>o&&typeof o==="object"&&!Array.isArray(o);
-function flat(j,bad){const t={};const put=(k,v)=>{const h=normHex(v);if(h&&(h.length===7||canAlpha(k)))t[k]=h;else bad.push(k)};
+function flat(j,bad,opaque){const t={};const put=(k,v)=>{const h=normHex(v);if(!h)bad.push(k);else if(h.length===7||canAlpha(k))t[k]=h;else{t[k]=h.slice(0,7);opaque.push(k)}};
  const c=isObj(j.colors)?j.colors:{};
  // top-level background/foreground/cursor/selection are the terminal colors; colors.* are separate app colors
  COLOR_KEYS.forEach(k=>{if(TOP.includes(k))return;const jk=k.startsWith("ui_")?k.slice(3):k;if(jk in c)put(k,c[jk])});
@@ -248,13 +250,14 @@ function flat(j,bad){const t={};const put=(k,v)=>{const h=normHex(v);if(h&&(h.le
  if(Array.isArray(j.ansi))j.ansi.slice(0,16).forEach((v,i)=>put("ansi"+i,v));
  return t}
 function setTheme(j){if(!isObj(j))throw Error("expected a JSON object");
- const bad=[],t=flat(j,bad),d=new Set();
+ const bad=[],opaque=[],t=flat(j,bad,opaque),d=new Set();
  ANSI.forEach(k=>{if(!t[k])t[k]="#888888"});
  if(!t.background){t.background="#1e1e2e";d.add("background")}
  if(!t.foreground){t.foreground="#cdd6f4";d.add("foreground")}
  COLOR_KEYS.forEach(k=>{if(!t[k]){t[k]="#888888";d.add(k)}});
  T=t;defaulted=d;build();render();
- $("#msg").textContent=bad.length?"Ignored "+bad.length+" value"+(bad.length>1?"s":"")+" that "+(bad.length>1?"are":"is")+" not a hex color: "+[...new Set(bad)].join(", "):""}
+ $("#msg").textContent=[bad.length?"Ignored "+bad.length+" value"+(bad.length>1?"s":"")+" that "+(bad.length>1?"are":"is")+" not a hex color: "+[...new Set(bad)].join(", ")+".":"",
+  opaque.length?"Dropped the opacity of "+[...new Set(opaque)].join(", ")+": only colors.* accept it.":""].filter(Boolean).join(" ")}
 function h2(t,hint){const h=document.createElement("h2");h.textContent=t;
  if(hint){const s=document.createElement("small");s.className="hint";s.textContent=hint;h.append(s)}return h}
 function build(){const g=$("#groups"),open=$("#more")?.open;g.textContent="";
@@ -278,7 +281,7 @@ function row(k){const r=document.createElement("div");r.className="row";r.datase
  const l=document.createElement("label");l.textContent=label(k);
  const d=document.createElement("span");d.className="d";d.title="Not in the JSON: Herdr works this color out. The preview follows the color named here.";l.append(d);
  const x=document.createElement("button");x.className="rst";x.textContent="↺";x.title=REQUIRED.includes(k)?"Back to a suggested value (Herdr requires it, so it stays in the JSON)":"Back to default (left out of the JSON)";x.setAttribute("aria-label","Reset "+label(k)+" to default");
- x.onclick=()=>{defaulted.add(k);render();if(pkKey===k&&pk.style.display==="block"){[H,S,V]=hex2hsv(T[k]);pkPaint()}};
+ x.onclick=()=>{defaulted.add(k);render();if(pkKey===k&&pk.style.display==="block"){[H,S,V]=hex2hsv(T[k]);A=alphaOf(T[k]);pkPaint()}};
  const i=document.createElement("input");i.type="text";i.dataset.t=k;i.maxLength=9;i.setAttribute("aria-label",label(k)+" hex");
  i.onchange=e=>{let v=normHex(e.target.value);if(v){if(!canAlpha(k))v=v.slice(0,7);T[k]=v;defaulted.delete(k)}render()};
  // hover a row to outline where the color shows in the preview; click its name to scroll there
@@ -292,7 +295,7 @@ function render(){resolve();
  const set=MORE.filter(k=>!defaulted.has(k)).length;
  $("#more summary").innerHTML="Fine-tune "+MORE.length+" more colors <small>"+(set?set+" set by this theme":"all on default")+"</small>";
  $("#legi").innerHTML=["background","surface","chrome","selected"].map(b=>`<div class="cell" data-bg="${b}" style="background:${pc(b)}"><h4 style="color:${T.ui_foreground}">${b}</h4>`+
-  ["ui_foreground","muted","dim"].map(f=>{const r=cr(pc(f),pc(b));const min=f==="dim"?3:4.5;const c=r>=min?"#3a3":r>=3?"#a80":"#c33";
+  ["ui_foreground","muted","dim"].map(f=>{const r=cr(pc(f,b),pc(b));const min=f==="dim"?3:4.5;const c=r>=min?"#3a3":r>=3?"#a80":"#c33";
    return `<div class="ln" data-f="${f}" style="color:${T[f]}"><span>${label(f).replace("colors.","")} text</span><em style="color:${T[f]}">${r.toFixed(1)} <b style="color:${c}">●</b></em></div>`}).join("")+`</div>`).join("");
  const w=$("#win");for(const k of [...COLOR_KEYS,...ANSI])w.style.setProperty("--"+k,T[k]);
  // the window paints the colors.* overrides; the terminal text is the top-level foreground
@@ -300,8 +303,8 @@ function render(){resolve();
  w.querySelectorAll("[data-k^=ansi]").forEach(e=>e.style.color=T[e.dataset.k]);
  document.querySelectorAll("#panel .sw").forEach(e=>{const k=e.dataset.k,x=T[k];e.style.background=x.length===9?`linear-gradient(${x},${x}),conic-gradient(#888 25%,#ccc 0 50%,#888 0 75%,#ccc 0) 0 0/8px 8px`:x;e.setAttribute("aria-label",k.replace(/^ansi(\d+)$/,"ansi $1")+" "+T[k])});
  document.querySelectorAll("[data-t]").forEach(e=>e.value=T[e.dataset.t]);
- $("#chk").innerHTML=CHECKS.map(([a,b,min])=>{const r=cr(pc(a),pc(b));const c=min===0?"info":r>=min?"ok":r>=3?"warn":"bad";
-  return `<span>${label(a)} on ${b}${min?` <small>(≥${min})</small>`:" <small>(separation)</small>"}</span><b class="${c}">${r.toFixed(1)}</b>`}).join("");
+ $("#chk").innerHTML=CHECKS.map(([a,b,min])=>{const r=cr(pc(a,b),pc(b));const c=min===0?"info":r>=min?"ok":r>=3?"warn":"bad";
+  return `<span>${label(a)} on ${label(b)}${min?` <small>(≥${min})</small>`:" <small>(separation)</small>"}</span><b class="${c}">${r.toFixed(1)}</b>`}).join("");
  $("#out").value=JSON.stringify(toJSON(),null,2)}
 // export: colors still marked "default" are left out so Herdr works them out; background, foreground and selection are required
 function toJSON(){const keep=k=>!defaulted.has(k);const o={background:T.background,foreground:T.foreground,selection:T.selection};
@@ -366,7 +369,7 @@ function fromGhostty(text){const g={},pal=[];
  if(!g.background||!g.foreground)throw Error("not a Ghostty theme (needs background and foreground)");
  // terminal colors only: Herdr works out the app colors from them
  const bg=g.background,fg=g.foreground;
- return{background:bg,foreground:fg,cursor:g["cursor-color"]||fg,selection:g["selection-background"]||mixc(bg,fg,.2),ansi:ANSI.map((_,i)=>pal[i]||fg)}}
+ return{background:bg,foreground:fg,...(g["cursor-color"]&&{cursor:g["cursor-color"]}),selection:g["selection-background"]||mixc(bg,fg,.2),ansi:ANSI.map((_,i)=>pal[i]||fg)}}
 function loadText(t,name){let j;try{j=JSON.parse(t)}catch{try{j=fromGhostty(t)}catch(x){alert("Couldn't read that as Herdr JSON or a Ghostty theme: "+x.message);render();return}}
  tryTheme(j,name)}
 $("#file").onchange=async e=>{const f=e.target.files[0];if(f)loadText(await f.text(),f.name);e.target.value=""};
