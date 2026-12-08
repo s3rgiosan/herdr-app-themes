@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Fairyfloss (dark) theme, adapted from Ghostty's bundled `Fairyfloss`, with five ANSI colors and the selection changed for readability.
+- Fairyfloss (dark) theme, adapted from Ghostty's bundled `Fairyfloss`, with five ANSI colors and the selection changed for readability. Props to [@kdo](https://github.com/kdo) for this release ([#8](https://github.com/s3rgiosan/herdr-app-themes/pull/8)).
 - Rosé Pine Dawn (inspired by) light theme: starts from the Dawn palette, with darker Gold, Foam and Rose, its own bright colors, accent and panel colors.
 
 ## [1.3.0] - 2026-12-07
