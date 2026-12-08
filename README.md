@@ -8,6 +8,8 @@ file in `themes/` that colors terminals, sidebar, bars, panels, and accents.
 | [Catppuccin Latte](#catppuccin-latte) | `themes/catppuccin-latte.json` | Light |
 | [Catppuccin Macchiato](#catppuccin-macchiato) | `themes/catppuccin-macchiato.json` | Dark |
 | [Catppuccin Mocha](#catppuccin-mocha) | `themes/catppuccin-mocha.json` | Dark |
+| [Fairyfloss](#fairyfloss) | `themes/fairyfloss.json` | Dark |
+| [Rosé Pine Dawn (inspired by)](#rosé-pine-dawn-inspired-by) | `themes/rose-pine-dawn.json` | Light |
 
 To make your own theme, use the [theme maker](https://s3rgiosan.github.io/herdr-app-themes/)
 in your browser. See [Theme maker](#theme-maker).
@@ -187,6 +189,70 @@ Herdr derives the other panel colors from these.
 
 The herdr terminal UI has built-in Catppuccin themes of its own.
 
+## Fairyfloss
+
+Applies the **Fairyfloss** palette by [sailorhg](https://github.com/sailorhg/fairyfloss).
+This theme adapts it for the Herdr app and is not affiliated with Fairyfloss or
+Herdr.
+
+### Appearance
+
+Fairyfloss is a dark theme, so Herdr sets it as the dark-mode theme of the
+current layout and keeps your light-mode theme. It shows when Settings → Look →
+Appearance is Dark, or System with macOS in dark mode.
+
+### Colors
+
+Background, foreground, cursor and most terminal colors match Ghostty's bundled
+`Fairyfloss` theme. Four ANSI colors are lighter so they reach 3:1 or better on
+the purple background, and blue is a real blue instead of the mint the original
+reuses:
+
+| ANSI | Ghostty `Fairyfloss` | This theme |
+|---|---|---|
+| 1 red | `#f92672` | `#ff85ab` |
+| 4 blue | `#c2ffdf` | `#a8c8ff` |
+| 8 bright black | `#6090cb` | `#b0abc6` |
+| 9 bright red | `#ff857f` | `#ffb0ad` |
+| 12 bright blue | `#c2ffdf` | `#c8dcff` |
+
+Selection is a dark purple (`#2e2a3d`) instead of `#8077a8`, so selected text
+stays readable without a selection foreground.
+
+App colors are built from the palette: mint (`#c2ffdf`) for `accent`, `ring` and
+`working`, yellow for `blocked`, lavender for `done`, and darker and lighter
+steps of the background purple for `canvas`, `chrome`, `surface` and the rest.
+
+## Rosé Pine Dawn (inspired by)
+
+Inspired by **Rosé Pine Dawn** from [Rosé Pine](https://github.com/rose-pine).
+It starts from the Dawn palette but changes enough of it that it is not a port.
+It is not affiliated with Rosé Pine or Herdr.
+
+### Appearance
+
+Dawn is a light theme, so Herdr sets it as the light-mode theme of the current
+layout and keeps your dark-mode theme. It shows when Settings → Look →
+Appearance is Light, or System with macOS in light mode.
+
+### Colors
+
+Background (Base `#faf4ed`), foreground and cursor (Text `#575279`), Love
+(`#b4637a`), Pine (`#286983`) and Iris (`#907aa9`) are Rosé Pine's own. The rest
+moves away from the official palette and Ghostty's bundled `Rose Pine Dawn`:
+
+- Gold, Foam and Rose are darker (`#b87a1e`, `#3f7f8b`, `#bc6a66`) so they reach
+  3:1 or better on Base. The originals are 2.1:1, 3.1:1 and 2.6:1.
+- Bright ANSI colors are darker shades of the normal ones instead of repeating
+  them, bright black is `#66626c` instead of Muted, and black and white are
+  swapped (0 is Text, 15 is Overlay) so `ls` and prompts stay readable.
+- Selection is `#d4cfcf`, between Highlight Med and Highlight High.
+- `accent` and `ring` are a darkened Foam (`#3a7884`), not a Rosé Pine color.
+- Panel colors (`canvas`, `chrome`, `surface`, `raised`, `hover`, `selected`,
+  `border`) are warm greys picked for this theme. `muted` is Subtle, and
+  `working`, `done` and `blocked` are Iris, Pine and a dark Gold.
+
 ## License
 
 MIT. See [LICENSE](LICENSE). The Catppuccin palette is © 2021 Catppuccin, MIT.
+Fairyfloss is by sailorhg, MIT. Rosé Pine is by the Rosé Pine community, MIT.

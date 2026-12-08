@@ -5,6 +5,13 @@ All notable changes to herdr-app-themes will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-08
+
+### Added
+
+- Fairyfloss (dark) theme, adapted from Ghostty's bundled `Fairyfloss`, with five ANSI colors and the selection changed for readability.
+- Rosé Pine Dawn (inspired by) light theme: starts from the Dawn palette, with darker Gold, Foam and Rose, its own bright colors, accent and panel colors.
+
 ## [1.3.0] - 2026-12-07
 
 ### Changed
@@ -43,7 +50,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The repository is renamed from `herdr-app-theme-catppuccin-mocha` to `herdr-app-themes` so it can hold more than one theme. Install URLs use the new name.
 
-[Unreleased]: https://github.com/s3rgiosan/herdr-app-themes/compare/1.3.0...HEAD
+[Unreleased]: https://github.com/s3rgiosan/herdr-app-themes/compare/1.4.0...HEAD
+[1.4.0]: https://github.com/s3rgiosan/herdr-app-themes/compare/1.3.0...1.4.0
 [1.3.0]: https://github.com/s3rgiosan/herdr-app-themes/compare/1.2.0...1.3.0
 [1.2.0]: https://github.com/s3rgiosan/herdr-app-themes/compare/1.1.0...1.2.0
 [1.1.0]: https://github.com/s3rgiosan/herdr-app-themes/compare/1.0.0...1.1.0
