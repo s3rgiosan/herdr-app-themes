@@ -28,10 +28,10 @@
     "popover": "#5a5475",
     "raised": "#6d6884",
     "hover": "#736e8c",
-    "selected": "#807b98",
+    "selected": "#36314a",
     "border": "#9a95b0",
     "input": "#9a95b0",
-    "muted": "#c9c7cc",
+    "muted": "#eceaf1",
     "dim": "#b8b5c4",
     "accent": "#c2ffdf",
     "accent_foreground": "#5a5475",
@@ -42,6 +42,7 @@
     "blocked": "#e6c000",
     "done": "#c5a3ff",
     "idle": "#b8b5c4",
-    "unknown": "#aaa5c0"
+    "unknown": "#aaa5c0",
+    "foreground": "#f8f8f2"
   }
 }

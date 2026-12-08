@@ -198,15 +198,16 @@ Herdr.
 ### Appearance
 
 Fairyfloss is a dark theme, so Herdr sets it as the dark-mode theme of the
-current layout and keeps your light-mode theme. It shows when Settings → Look →
-Appearance is Dark, or System with macOS in dark mode.
+current layout and keeps your light-mode theme. Each layout keeps its own light
+and dark theme. It shows when Settings → Look → Appearance is Dark, or System
+with macOS in dark mode.
 
 ### Colors
 
 Background, foreground, cursor and most terminal colors match Ghostty's bundled
-`Fairyfloss` theme. Four ANSI colors are lighter so they reach 3:1 or better on
-the purple background, and blue is a real blue instead of the mint the original
-reuses:
+`Fairyfloss` theme. Three ANSI colors (1, 8 and 9) are lighter so they reach 3:1
+or better on the purple background, and the two blues (4 and 12) are real blues
+instead of the mint the original reuses:
 
 | ANSI | Ghostty `Fairyfloss` | This theme |
 |---|---|---|
@@ -222,6 +223,10 @@ stays readable without a selection foreground.
 App colors are built from the palette: mint (`#c2ffdf`) for `accent`, `ring` and
 `working`, yellow for `blocked`, lavender for `done`, and darker and lighter
 steps of the background purple for `canvas`, `chrome`, `surface` and the rest.
+`foreground` is set to the terminal foreground (`#f8f8f2`) and `selected` is a
+dark purple (`#36314a`), so the selected sidebar row and its status dots stay
+readable. `muted` is a light lavender grey (`#eceaf1`) that reaches 4.5:1 on
+`chrome` and `surface`.
 
 ## Rosé Pine Dawn (inspired by)
 
@@ -232,8 +237,9 @@ It is not affiliated with Rosé Pine or Herdr.
 ### Appearance
 
 Dawn is a light theme, so Herdr sets it as the light-mode theme of the current
-layout and keeps your dark-mode theme. It shows when Settings → Look →
-Appearance is Light, or System with macOS in light mode.
+layout and keeps your dark-mode theme. Each layout keeps its own light and dark
+theme. It shows when Settings → Look → Appearance is Light, or System with macOS
+in light mode.
 
 ### Colors
 
@@ -244,13 +250,19 @@ moves away from the official palette and Ghostty's bundled `Rose Pine Dawn`:
 - Gold, Foam and Rose are darker (`#b87a1e`, `#3f7f8b`, `#bc6a66`) so they reach
   3:1 or better on Base. The originals are 2.1:1, 3.1:1 and 2.6:1.
 - Bright ANSI colors are darker shades of the normal ones instead of repeating
-  them, bright black is `#66626c` instead of Muted, and black and white are
-  swapped (0 is Text, 15 is Overlay) so `ls` and prompts stay readable.
+  them, and bright black is `#66626c` instead of Muted.
+- Black (0) is Text instead of Overlay, so black text is readable on Base. White
+  (7) is Subtle (`#797593`) instead of Text, so it is lighter than black, and
+  bright white (15) is Text, as in Ghostty.
 - Selection is `#d4cfcf`, between Highlight Med and Highlight High.
 - `accent` and `ring` are a darkened Foam (`#3a7884`), not a Rosé Pine color.
 - Panel colors (`canvas`, `chrome`, `surface`, `raised`, `hover`, `selected`,
-  `border`) are warm greys picked for this theme. `muted` is Subtle, and
-  `working`, `done` and `blocked` are Iris, Pine and a dark Gold.
+  `border`) are warm greys picked for this theme.
+- `muted` (`#625e7c`) is a darker Subtle so it reaches 4.5:1 on `chrome` and
+  `surface`.
+- The status colors reach 3:1 on `chrome` and on a selected row: `working` is a
+  dark Iris (`#7a6494`), `done` is Pine, `blocked` is a dark Gold (`#946112`),
+  and `idle` and `unknown` are dark greys (`#76718a`, `#78738c`).
 
 ## License
 
